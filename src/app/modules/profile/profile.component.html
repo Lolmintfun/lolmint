@@ -1,0 +1,539 @@
+<div class="mt-5 w-full sm:max-w-5xl mx-auto flex flex-col sm:flex-row gap-5 z-50 relative" (click)="goBack()">
+  <a class="inline-flex gap-2.5 md:gap-3 cursor-pointer mb-4 md:mb-5 text-gray-8 items-center group" (click)="goBack()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none" class="text-gray-9 group-hover:text-blue1">
+              <path d="M20 2C10.0589 2 2 10.0589 2 20C2 29.9411 10.0589 38 20 38C29.9411 38 38 29.9411 38 20C38 10.0589 29.9411 2 20 2Z" fill="currentColor"/>
+              <path d="M12.8041 19.8037C12.4693 20.1384 12.4693 20.6811 12.8041 21.0159L18.2589 26.4707C18.5936 26.8054 19.1363 26.8054 19.4711 26.4707C19.8058 26.136 19.8058 25.5933 19.4711 25.2585L14.6223 20.4098L19.4711 15.5611C19.8058 15.2263 19.8058 14.6836 19.4711 14.3489C19.1363 14.0141 18.5936 14.0141 18.2589 14.3489L12.8041 19.8037ZM29.4102 19.5526L13.4102 19.5526V21.2669L29.4102 21.2669V19.5526Z" fill="white"/>
+              </svg>
+          <span class="text-gray-8 text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl leading-10 tracking-tighter group-hover:text-white">Back</span>
+        </a>
+</div>
+<div *ngIf="userDetails" class="h-full w-full text-white z-50 relative">
+    <div class="flex justify-center">
+        <div class=" shadow-md rounded-lg p-3 mt-5 w-full sm:max-w-lg mx-auto flex flex-col sm:flex-row gap-5">
+          <!-- Profile Image -->
+          <div class="w-20 sm:w-24 h-20 sm:h-24 rounded-full overflow-hidden">
+            <img [src]="userDetails.profile.profilePicture" alt="Profile Image" class="w-full h-full object-cover">
+          </div>
+
+          <!-- Profile Details -->
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <h2 class="text-xl sm:text-2xl font-semibold">{{ userDetails.profile.username }}</h2>
+              <!-- <button *ngIf="walletAddress && userDetails.profile.walletAddress !== walletAddress"
+                class="rounded-xl sm:rounded-2xl bg-blue-1 text-white text-sm sm:text-base font-semibold px-4 py-2"
+                (click)="toggleFollow(userDetails.profile._id)">
+                {{ isFollowing ? 'Following' : 'Follow' }}
+              </button> -->
+              <button
+              *ngIf="walletAddress && userDetails?.profile?.walletAddress !== walletAddress"
+              class="flex items-center rounded-xl sm:rounded-2xl text-sm sm:text-base font-semibold px-4 py-2"
+              [ngClass]="{
+                'bg-blue-1 text-white': !isFollowing,
+                'bg-black text-white border border-blue-1': isFollowing
+              }"
+              (click)="toggleFollow(userDetails.profile._id)">
+              <span>{{ isLoading ? (isFollowing ? 'Unfollowing...' : 'Following...') : (isFollowing ? 'Unfollow' : 'Follow') }}</span>
+            </button> 
+            </div>
+            <p class="mt-1">{{userDetails.profile.followersCount}} followers</p>
+            <p class="mt-1" *ngIf="userDetails.profile.walletAddress === walletAddress" class="mt-1"> {{userDetails.profile.bio}}</p>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:flex-wrap gap-2 mt-1 text-sm text-white">
+
+              <!-- Email -->
+              <div *ngIf="userDetails.profile.email" class="flex items-center gap-1">
+               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z" />
+              </svg>
+                <span>{{ userDetails.profile.email }}</span>
+              </div>
+
+              <!-- Telegram -->
+              <div *ngIf="userDetails.profile.telegram" class="flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-300" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M9.999 15.499l-.545 4.105c.777 0 1.112-.332 1.532-.731l3.681-3.488 4.921 3.612c.901.497 1.544.237 1.76-.837L23.9 4.498c.294-1.404-.5-1.949-1.385-1.617L1.501 10.365c-1.332.521-1.315 1.262-.23 1.6l5.899 1.841 13.697-8.688-10.868 10.323z"/>
+                </svg>
+                <span>{{ userDetails.profile.telegram }}</span>
+              </div>
+
+              <!-- Twitter -->
+              <div *ngIf="userDetails.profile.twitter" class="flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14.219 10.734L22.5 2h-2.047l-7.031 7.797L7.219 2H1.5l8.703 12.375L1.5 22h2.047l7.438-8.266L16.781 22H22.5l-8.281-11.266zM4.312 3.5h2.172l13.203 17h-2.156L4.312 3.5z"/>
+                </svg>
+                <span>{{ userDetails.profile.twitter }}</span>
+              </div>
+
+            </div>
+
+            <button *ngIf="userDetails.profile.walletAddress === walletAddress" (click)="openEditModal()" class="border border-blue-1 rounded-lg p-1.5 mt-1 flex whitespace-nowrap">Edit Profile <span><svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 ml-2" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
+                <path strokeLinecap="round" strokeLinejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+              </svg></span>
+            </button>
+            <div class="flex flex-col sm:flex-row mt-1">
+                <p class="mt-1 mr-3 text-sm text-base flex whitespace-nowrap mr-2">Likes received: {{userDetails.profile.likesReceived}} <span><svg xmlns="http://www.w3.org/2000/svg"  fill="red" viewBox="0 0 24 24" stroke-width="1.5" stroke="red" class="size-6 ml-1">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                  </svg>
+                  </span> </p>
+                <p class="mt-1 flex text-sm text-base whitespace-nowrap">Mentions received: {{userDetails.profile.mentionsReceived}} <span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="green" class="size-6 ml-1">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.076-4.076a1.526 1.526 0 0 1 1.037-.443 48.282 48.282 0 0 0 5.68-.494c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" />
+                  </svg>
+                  </span> </p>
+            </div>
+          </div>
+        </div>
+    </div>
+
+    <div class="flex justify-center">
+        <div class="flex flex-col">
+            <p class="text-xs sm:text-sm md:text-base border border-blue-1 rounded-lg p-2.5 mt-1">{{userDetails.profile.walletAddress}}</p>
+            <div class="flex justify-end">
+                <a [href]="currentUrl" target="_blank" class="mt-2 inline-flex cursor-pointer items-center space-x-2 border-b border-transparent hover:border-white">
+                  <span class="">{{currentLabel}}</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24" stroke-width="1.5" stroke="white" class="size-4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
+                  </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex justify-center">
+      <div class="w-full sm:max-w-3xl mx-auto py-3 sm:p-5 md:p-6 shadow-md rounded-lg">
+          <div class="profile-scroll flex justify-start sm:justify-center whitespace-nowrap overflow-x-auto px-0 pb-4 gap-2">
+              <button
+                  class="tab-button text-sm sm:text-base text-gray-500 py-2 px-2 sm:px-3 font-semibold border-b-2"
+                  [class.border-yellow-1]="activeTab === Tab.CoinsHeld"
+                  [class.text-blue-600]="activeTab === Tab.CoinsHeld"
+                  [class.border-transparent]="activeTab !== Tab.CoinsHeld"
+                  (click)="switchTab(Tab.CoinsHeld)"
+              >
+                  Coins Held
+              </button>
+              <button *ngIf="userDetails.profile.walletAddress === walletAddress"
+                  class="tab-button text-sm sm:text-base text-gray-500 py-2 px-2 sm:px-3 font-semibold border-b-2"
+                  [class.border-yellow-1]="activeTab === Tab.Replies"
+                  [class.text-blue-600]="activeTab === Tab.Replies"
+                  [class.border-transparent]="activeTab !== Tab.Replies"
+                  (click)="switchTab(Tab.Replies)"
+              >
+                  Replies
+              </button>
+              <button *ngIf="userDetails.profile.walletAddress === walletAddress"
+                  class="tab-button text-sm sm:text-base text-gray-500 py-2 px-2 sm:px-3 font-semibold border-b-2"
+                  [class.border-yellow-1]="activeTab === Tab.Notifications"
+                  [class.text-blue-600]="activeTab === Tab.Notifications"
+                  [class.border-transparent]="activeTab !== Tab.Notifications"
+                  (click)="switchTab(Tab.Notifications)"
+              >
+                  Notifications
+              </button>
+              <button
+                  class="tab-button text-sm sm:text-base text-gray-500 py-2 px-2 sm:px-3 font-semibold border-b-2"
+                  [class.border-yellow-1]="activeTab === Tab.CoinsCreated"
+                  [class.text-blue-600]="activeTab === Tab.CoinsCreated"
+                  [class.border-transparent]="activeTab !== Tab.CoinsCreated"
+                  (click)="switchTab(Tab.CoinsCreated)"
+              >
+                  Coins Created
+              </button>
+              <button
+                  class="tab-button text-sm sm:text-base text-gray-500 py-2 px-2 sm:px-3 font-semibold border-b-2"
+                  [class.border-yellow-1]="activeTab === Tab.Followers"
+                  [class.text-blue-600]="activeTab === Tab.Followers"
+                  [class.border-transparent]="activeTab !== Tab.Followers"
+                  (click)="switchTab(Tab.Followers)"
+              >
+                  Followers
+              </button>
+              <button
+                  class="tab-button text-sm sm:text-base text-gray-500 py-2 px-2 sm:px-3 font-semibold border-b-2"
+                  [class.border-yellow-1]="activeTab === Tab.Following"
+                  [class.text-blue-600]="activeTab === Tab.Following"
+                  [class.border-transparent]="activeTab !== Tab.Following"
+                  (click)="switchTab(Tab.Following)"
+              >
+                  Following
+              </button>
+          </div>
+
+          <!-- Tab Content -->
+          <div class="tab-content mt-4 min-h-40">
+              <div *ngIf="activeTab === Tab.CoinsHeld" class="tab-pane">
+                <div class="flex justify-center">
+
+                  <div class="flex flex-col">
+                    <div class="flex w-full sm:w-[500px] mx-4 sm:mx-0">
+                      <div *ngIf="userDetails.profile.walletAddress === walletAddress">
+                        <button (click)="openCoinModal()">[Add Coin]</button>
+                      </div>
+                    </div>
+
+                    <div *ngFor="let coin of coinData" class="hover:border mt-2">
+                      <div class="flex flex-row justify-between p-3">
+                        <div class="flex justify-start">
+                          <div class="mx-4 flex items-center">
+                            <img src="{{coin.imageUrl}}" alt="Profile Picture" class="rounded-full w-8 h-8 mr-1">
+                          </div>
+                          <div class="flex items-center">
+                            <p>{{coin.tokenName}}  {{coin.tokenId.tokenTicker}}</p>
+                          </div>
+                        </div>
+                        
+                        <div class="flex justify-end items-center">
+                          <div class="flex">
+                            <button (click)="navigateToToken(coin.tokenId.token)" class="hover:underline">[view coin]</button>
+                          </div>
+                        </div>                      
+                      </div>
+                      <hr class="border-b border-gray-1">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div  *ngIf="userDetails.profile.walletAddress === walletAddress">
+                <div *ngIf="activeTab === Tab.Replies" class="tab-pane">
+                  <div>
+                    <h4 class="p-4 font-bold">(Only you can see your replies)</h4>
+                  </div>
+                  <div *ngFor="let reply of myReplies" class="flex justify-center">
+                    <div class="flex flex-col reply_width">
+                      <div class="bg-gray-2 rounded-xl sm:rounded-2xl flex flex-col gap-5 lg:gap-6 p-4 m-2 sm:p-5">
+                          <div class="flex flex-col gap-3 lg:gap-4">
+                              <div class="flex flex-col gap-2">
+                                  <a class="flex items-center group text-sm lg:text-base font-normal">
+                                      <div class="flex gap-1.5 sm:gap-3 flex-wrap items-center">
+                                          <span (click)="navigateToProfile(userDetails.profile.walletAddress)" class="text-black font-semibold background px-1.5 rounded-md inline-flex gap-1 transition-all duration-500 ease-in-out hover:underline cursor-pointer items-center">
+                                            {{reply.userId.username}}  </span>
+                                          <span class="text-black-6">{{formatCommentDate(reply.created_at)}}</span><span class="text-sm text-black-6">{{reply._id}}</span>
+                                          <span *ngIf="reply.likes.length > 0" class="text-red-500 flex gap-1 flex-row">
+                                            <span class="text-sm leading-5">{{reply.likes.length}}</span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="red" viewBox="0 0 24 24" stroke-width="1.5" stroke="red" class="size-6">
+                                              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                                            </svg>
+                                          </span>
+                                          <span><button (click)="navigateToToken(reply.coinAddress)" class="text-sm color hover:underline">[View thread]</button></span>
+                                      </div>
+                                  </a>
+                                  <p class="text-sm sm:text-base font-semibold text-white">{{reply.comment}}</p>
+                              </div>
+                            </div>
+                      </div>
+                    </div>
+                  </div>
+  
+                </div>
+  
+              </div>
+              
+              <div *ngIf="activeTab === Tab.Notifications" class="tab-pane">
+
+                  <div *ngFor="let notification of notifications" class="flex justify-center">
+                    <div class="flex flex-col w-full sm:w-[500px] mx-4 sm:mx-0 cursor-pointer hover:bg-gray-10">
+                      <div *ngIf="notification.type === 'like-comment'">
+                        <div (click)="navigateToToken(notification.data.coinAddress)" class="flex flex-row m-1 py-3 border-b border-slate-700">
+                          <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="red" viewBox="0 0 24 24" stroke-width="1.5" stroke="red" class="size-6">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                            </svg>
+                          </div>
+                          <div class="mx-4">
+                            <img [src]="notification.sender.profilePicture" alt="Profile Picture" class="rounded-full w-8 h-8 mr-1">
+                          </div>
+                          <div class="flex flex-col wcalc92">
+                            <p class="text-sm sm:text-base">{{notification.sender.username}} liked your comment</p>
+                            <p class="text-sm sm:text-base break-words">{{notification.data.comment}}</p>
+                          </div>
+                          <hr class="border-b border-white">
+                        </div>
+                      </div>
+  
+                      <div *ngIf="notification.type === 'follow'">
+                        <div (click)="navigateToProfile(notification.sender.walletAddress)" class="flex flex-row m-1 py-3 border-b border-gray-1">
+                          <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="lightblue" class="size-6">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                            </svg>
+                          </div>
+                          <div class="mx-4">
+                            <img [src]="notification.sender.profilePicture" alt="Profile Picture" class="rounded-full w-8 h-8 mr-1">
+                          </div>
+                          <div class="flex flex-col wcalc92">
+                            <p class="text-sm sm:text-base"> {{notification.sender.username}} followed you</p>
+                          </div>
+                        </div>
+  
+                      </div>
+  
+                        <div *ngIf="notification.type === 'reply-comment'" (click)="navigateToToken(notification.data.coinAddress)" class="flex flex-row m-1 py-3 border-b border-gray-1">
+                          <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="green" class="size-6">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.076-4.076a1.526 1.526 0 0 1 1.037-.443 48.282 48.282 0 0 0 5.68-.494c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" />
+                            </svg>
+                          </div>
+                          <div class="mx-4">
+                            <img [src]="notification.sender.profilePicture" alt="Profile Picture" class="rounded-full w-8 h-8 mr-1">
+                          </div>
+                          <div class="flex flex-col wcalc92">
+                            <p class="text-sm sm:text-base"> {{notification.sender.username}} mentioned you in a comment</p>
+                            <p class="text-sm sm:text-base break-words">{{notification.data.comment}}</p>
+                          </div>
+                          <hr class="border-black-5.1.1">
+                        </div>
+                    </div>
+                  </div>
+  
+                  <div *ngIf="notifications.length === 0" class="flex justify-center mt-2 sm-text-sm lg-text-xl">
+                    <div class="flex flex-col">
+                      <h2 class="text-xl font-bold">Notifications</h2>
+                      <p class="text-gray-500">No notifications received yet!</p>
+                    </div>
+                  </div>
+                    
+              </div>
+              
+
+              <div *ngIf="activeTab === Tab.CoinsCreated" class="tab-pane cursor-pointer">
+                <div *ngFor="let token of createdTokens" (click)="navigateToToken(token.token)" class="flex justify-start sm:justify-center">
+                  <div class="w-full sm:w-[500px] mx-4 sm:mx-0 p-3 border border-transparent hover:border-white mb-1 transition-all duration-500 ease-in-out">
+                    <div class="w-full flex gap-3">
+                      <img [src]="token.tokenImage" alt="Profile Picture" class="coin pb-1 sm:pb-0 object-cover">
+                      <div class="flex flex-col wcalc100 gap-0.5">
+                        <p (click)="navigateToProfile(token.userId.walletAddress); $event.stopPropagation()" class="flex flex-wrap items-center gap-1.5 sm:gap-3 text-xs cursor-pointer text-blue1">Created by <span><img [src]="token.userId.profilePicture" alt="Profile Picture" class="rounded-full w-6 h-6"></span><span class="hover:underline">{{token.userId.username}}</span><span>{{token.formattedDate}}</span></p>
+                        <p class="text-xs text-green-1">market cap: {{token.marketCap | numberSuffix}} </p>
+                        <p class="text-xs">replies: {{token.comment_count}} </p>
+                        <p (click)="navigateToToken(token.token)" class="cursor-pointer text-sm pb-1 sm:pb-0 font-semibold">{{token.tokenName}} (ticker: {{token.tokenTicker}})</p>
+                        <p (click)="navigateToToken(token.token)" class="cursor-pointer hidden sm:block text-sm">{{token.description}}</p>
+                      </div>
+                    </div>
+                    <div class="col-span-12 flex sm:!hidden">
+                    <p (click)="navigateToToken(token.token)" class="cursor-pointer text-sm">{{token.description}}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div *ngIf="createdTokens.length === 0" class="flex justify-center mt-2 sm-text-sm lg-text-xl">
+                  <div class="flex flex-col">
+                    <h2 class="text-xl font-bold">Coins Created</h2>
+                    <p class="text-gray-500">No Coins created by you yet!</p>
+                  </div>
+                </div>
+
+              </div>
+
+              <div *ngIf="activeTab === Tab.Followers" class="tab-pane">
+
+                <div class="flex justify-center">
+                  <div class="w-auto mx-4 sm:mx-auto">
+                    <div class="flex flex-col">
+                      <h2 class="text-xl font-bold">Followers</h2>
+                      <div *ngIf="userDetails.followersList && userDetails.followersList.length > 0; else noFollowers">
+                        <div *ngFor="let followers of userDetails.followersList" class="flex justify-between items-center mt-4 gap-3">
+                          <div class="flex items-center">
+                            <!-- Displaying the following user's name and profile info -->
+                            <img *ngIf="followers.profilePicture" [src]="followers.profilePicture" alt="Profile Picture" class="rounded-full w-10 h-10 mr-3">
+                            <span (click)="navigateToProfile(followers.walletAddress)" class="text-white font-semibold hover:underline cursor-pointer">{{ followers.username }} <span *ngIf="followers.walletAddress === walletAddress">(You)</span>
+                          </span>
+                          </div>
+                          <p class="text-sm text-gray-500 ml-3">{{ followers.followersCount || '0'}} Followers</p>
+                        </div>
+                      </div>
+                      <ng-template #noFollowers>
+                        <p class="text-gray-500">No Followers yet.</p>
+                      </ng-template>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <div *ngIf="activeTab === Tab.Following" class="tab-pane">
+
+                <div class="flex justify-center">
+                  <div class="w-auto mx-4 sm:mx-auto">
+                    <div class="flex flex-col">
+                      <h2 class="text-xl font-bold">Following</h2>
+                      <div *ngIf="userDetails.followingList && userDetails.followingList.length > 0; else noFollowers">
+                        <div *ngFor="let following of userDetails.followingList" class="flex justify-between items-center mt-4 gap-3">
+                          <div class="flex items-center">
+                            <!-- Displaying the following user's name and profile info -->
+                            <img *ngIf="following.profilePicture" [src]="following.profilePicture" alt="Profile Picture" class="rounded-full w-10 h-10 mr-3">
+                            <span  (click)="navigateToProfile(following.walletAddress)"class="text-white font-semibold hover:underline cursor-pointer">{{ following.username }} <span *ngIf="following.walletAddress === walletAddress">(You)</span>
+                            </span>
+                          </div>
+                          <p class="text-sm text-gray-600 ml-3">{{ following.followersCount || '0'}} Followers</p>
+                        </div>
+                      </div>
+                      <ng-template #noFollowers>
+                        <p class="text-gray-500">Not Following anyone yet.</p>
+                      </ng-template>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Edit Profile Modal -->
+    <div *ngIf="showEditModal" class="showeditmodal fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+    <div class="bg-black rounded-lg shadow-lg w-full max-w-md card">
+      <div class="modal-header flex justify-between items-center py-3 px-6 border-b border-blue1">
+        <h5 class="text-lg font-semibold text-white">Edit Profile</h5>
+        <span class="cursor-pointer text-gray-100 text-sm hover:border-blue-1" (click)="closeEditModal()">
+          <!-- Close Icon (SVG) -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </span>
+      </div>
+      <div class="modal-body p-6">
+        <form [formGroup]="updateProfileForm" (ngSubmit)="updateProfile()">
+          <!-- Profile Image Upload -->
+          <div class="mb-4">
+            <div class="text-start">
+              <label class="block text-sm font-medium text-gray-100">Profile Image</label>
+            </div>
+            <div class="text-center">
+              <div class="mt-2">
+                <img [src]="profileImage || userDetails?.profile.profilePicture" alt="Profile Image" class="w-24 h-24 rounded-full mx-auto object-cover" />
+                <input type="file"
+                class="mt-2 block mx-auto bg-gray-300 text-gray-100"
+                appFileValidator
+                [allowedTypes]="['image/png', 'image/jpeg','image/gif','image/jpg','image/webp','image/svg+xml']"
+                [maxSize]="5 * 1024 * 1024"
+                (fileValidated)="onFileSelected($event)" />
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Username Input -->
+          <div class="mb-3">
+            <label for="username" class="block text-sm font-medium text-gray-100">Username</label>
+            <input type="text" formControlName="username" class=" mt-1 block w-full p-2 text-black border  bg-black rounded-md placeholder text-white" autocomplete="off" id="username" placeholder="Enter your username">
+              <!-- Immediate Error Message -->
+              <p *ngIf="updateProfileForm.get('username')?.invalid" class="text-red-500 text-sm mt-2">
+                <ng-container *ngIf="updateProfileForm.get('username')?.hasError('required')">
+                  Username is required.
+                </ng-container>
+                <ng-container *ngIf="updateProfileForm.get('username')?.hasError('maxlength')">
+                  Username cannot exceed 10 characters.
+                </ng-container>
+              </p>
+              <div *ngIf="!errorMessage.includes('bio')">
+                <div >
+                  <div>
+                    <p class="text-red-500 text-sm mt-1">{{errorMessage}}</p>
+                  </div>
+                  <div>
+                    <p class="text-red-500 text-sm mt-1">{{secondaryErrorMessage}}</p>
+                  </div>
+                </div>
+                <div *ngIf="errorMessage.length === 1">
+                  <p class="text-red-500 text-sm mt-2">{{errorMessage}}</p>
+                </div>
+              </div>
+          </div>
+
+          <!-- Bio Textarea -->
+          <div class="mb-3">
+            <label for="bio" class="block  text-sm font-medium text-white">Bio</label>
+            <textarea formControlName="bio" class=" mt-1 block w-full p-2  text-white border bg-black rounded-md" id="bio" rows="3" placeholder="Tell us about yourself" autocomplete="off"></textarea>
+            <div *ngIf="errorMessage?.includes('bio')">
+              <p class="text-red-500 text-sm mt-2">{{errorMessage}}</p>
+            </div>
+          </div>
+          <!-- Twitter -->
+          <div class="mb-5">
+            <label for="twitter" class="block text-sm font-medium text-white">Twitter</label>
+            <input type="text" formControlName="twitter" class="mt-1 block w-full p-2 text-white border bg-black rounded-md" id="twitter" placeholder=" Twitter Link (optional)" autocomplete="off">
+             <ng-container>
+              @if (updateProfileForm.get('twitter')?.errors?.['pattern']) {
+                <div class="text-red-1 text-sm mt-2">
+                  Please enter a valid Twitter or X link (e.g. https://twitter.com/username)
+                </div>
+              }
+            </ng-container>
+          </div>
+
+          <!-- Telegram -->
+          <div class="mb-5">
+            <label for="telegram" class="block text-sm font-medium text-white">Telegram</label>
+            <input type="text" formControlName="telegram" class="mt-1 block w-full p-2 text-white border bg-black rounded-md" id="telegram" placeholder=" Telegram Link (optional) " autocomplete="off">
+             <ng-container>
+              @if (updateProfileForm.get('telegram')?.errors?.['pattern']) {
+                <div class="text-red-1 text-sm mt-2">
+                  Please enter a valid Telegram link (e.g. https://t.me/username)
+                </div>
+              }
+            </ng-container>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-5">
+            <label for="email" class="block text-sm font-medium text-white">Email</label>
+            <input type="email" formControlName="email" class="mt-1 block w-full p-2 text-white border bg-black rounded-md" id="email" placeholder=" Email Address (optional) " autocomplete="off">
+            <p *ngIf="updateProfileForm.get('email')?.invalid && updateProfileForm.get('email')?.touched" class="text-red-500 text-sm mt-1">
+              Please enter a valid email address.
+            </p>
+             <ng-container>
+              @if(updateProfileForm.get('email')?.errors?.['pattern']) {
+                <div class="text-red-1 text-sm mt-2">
+                  Please enter a valid email address (e.g. {{sampleEmail}}).
+                </div>
+              }
+             </ng-container>
+            
+          </div>
+
+          <!-- Buttons -->
+          <div class="flex justify-end">
+            <button type="button" class="mr-2 px-4 py-2 bg-black  text-gray-100 rounded-md hover:bg-gray-400" (click)="closeEditModal()">Cancel</button>
+            <button type="submit" [disabled]="updateProfileForm.invalid || !hasChanges()" class="font-syne sm:text-base lg:text-lg xl:text-xl font-semibold text-white bg-blue1 hover:bg-blue2 border border-transparent hover:border-blue1 hover:shadow-lg hover:shadow-blue1/50 rounded-lg !leading-none px-4 xl:px-5 py-3 xl:py-4 transition-all duration-500 ease-in-out">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="addCoinModal" (click)="closeCoinModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2 class="text-center mb-3 font-semibold">Add a coin to your portfolio</h2>
+      <p class="margin">Enter the contract address of the coin you want to add</p>
+  
+      <form [formGroup]="tokenForm" (ngSubmit)="postCoins()">
+        <input 
+          type="text" 
+          formControlName="token" 
+          class="w-full p-2 rounded-md text-white bg-gray-10 m-2"  
+          placeholder="token address.."
+        >
+        <p *ngIf="tokenForm.get('token')?.invalid && tokenForm.get('token')?.touched" class="text-red-500 text-sm mt-2">
+          <ng-container *ngIf="tokenForm.get('token')?.hasError('required')">
+            Token Address is required.
+          </ng-container>
+          <ng-container *ngIf="tokenForm.get('token')?.hasError('maxlength') || tokenForm.get('token')?.hasError('minlength')">
+            Token address should be of exactly 42 characters!
+          </ng-container>
+        </p>
+  
+        <button 
+          type="submit" 
+          [disabled]="tokenForm.invalid || isProcessing" 
+          class="text-white bg-blue-1 w-full p-2 disabled:opacity-50 disabled:cursor-not-allowed rounded-md m-2"
+        >
+          {{isProcessing ? 'Adding...' : 'Add Coin'}}
+        </button>
+      </form>
+  
+      <p class="text-center text-sm m-2">
+        If your coin is not listed, you can add it by providing the contract address, only coins launched on pump are supported.
+      </p>
+    </div>
+  </div>
+  
+
+

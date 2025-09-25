@@ -1,0 +1,40 @@
+<div class="modal-overlay">
+  <div class="modal">
+    <form [formGroup]="commentForm" (ngSubmit)="submit()">
+      <h2>{{ isReply ? 'Reply to Comment' : 'Add a Comment' }}</h2>
+
+      <!-- Comment Textarea -->
+      <div class="form-group">
+        <label for="comment" class="text-sm sm:text-base">Comment:</label>
+        <textarea
+          id="comment"
+          formControlName="comment"
+          class="text-sm sm:text-base text-white bg-dark-gray rounded-md placeholder"
+          placeholder="Enter your comment here"
+          rows="5"
+        ></textarea>
+      </div>
+
+      <!-- Image Upload -->
+      <div class="form-group">
+        <label for="image" class="text-sm sm:text-base">Upload Image (Optional)</label>
+        <!-- Using safe navigation operator ?. for selectedImage -->
+        <img *ngIf="selectedImage" [src]="selectedImage" id="image" alt="Comment Image" class="w-24 h-24 rounded-full mx-auto object-cover" />
+        <input
+          type="file"
+          class="text-sm sm:text-base mt-2 block mx-auto bg-gray-300 text-gray-100"
+          appFileValidator
+          [allowedTypes]="['image/png', 'image/jpeg','image/gif','image/jpg','image/webp','image/svg+xml']"
+          [maxSize]="5 * 1024 * 1024"
+          (fileValidated)="onFileSelected($event)"
+        />
+      </div>
+
+      <!-- Button Group -->
+      <div class="button-group">
+        <button type="button" (click)="close()" class="text-sm sm:text-base">Cancel</button>
+        <button type="submit" class="bg-blue1 text-sm sm:text-base" [disabled]="commentForm.invalid || isPosting"> {{ isPosting ? 'Processing...' : 'Add a comment' }}</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,213 @@
+    
+    <div class="bg-gray-2 rounded-xl sm:rounded-2xl p-4 sm:p-5 lg:mt-3 mb-4">
+        <div class="bg-gray-2 flex flex-col gap-0.5 mb-5 text-white text-sm">
+            <p>Market Cap: <span class="text-[#e4c406]">${{marketCap | numberSuffix}}</span></p>
+            <p>Liquidity: <span class="text-[#e4c406]">$22.00K</span></p>
+            <p>Volume: <span class="text-[#e4c406]">$1.03M</span></p>
+            <p>Price: <span class="text-[#e4c406]">0.072538 BNB</span></p>
+        </div>
+        <div class="flex items-center border border-blue1 rounded-md overflow-hidden mb-5 lg:mb-6">
+            <div
+              *ngFor="let tab of tabs2; let i = index"
+              (click)="selectTab2(i)"
+              [ngClass]="{
+                'bg-blue3': selectedTab2 === i,
+                'text-gray-500 opacity-50': selectedTab2 !== i
+              }"
+              class="font-syne font-semibold text-sm sm:text-base xl:text-lg text-white cursor-pointer w-full py-1.5 sm:py-2 px-2 sm:px-2.5 text-nowrap flex justify-center items-center relative"
+            >
+              {{ tab.title }}
+            </div>
+        </div>
+        <div *ngIf="selectedTab2 === 0">
+                        <div *ngIf="!isChangeTicker">
+                            <div class="flex items-center flex-wrap gap-1.5 mb-5 lg:mb-6">
+                                <button class="text-xxs-10 font-normal !leading-none text-gray-1 pb-1 p-1.5 border border-blue1 rounded" (click)="resetSellInput()">Reset</button>
+                                <button 
+                                *ngFor="let value of buttonValues" 
+                                class="text-xxs-10 font-normal !leading-none text-gray-1 pb-1 p-1.5 border border-blue1 rounded" 
+                                (click)="setValue(value)">
+                                {{ value }} {{symbol}}
+                                </button>   
+                            </div>
+                        </div>
+            <div>
+                <div class="flex items-center justify-between flex-wrap gap-3 pb-2">
+                    <button class="text-xxs-10 font-normal !leading-none text-gray-3 px-2 pt-1.5 pb-1 border border-blue1 rounded" (click)="switchTokens()">Switch to {{ isChangeTicker ? symbol : tokenData.ticker || coinDetails.tokenTicker   }}</button>
+                    <p class="text-xs font-normal !leading-none text-gray-3">Bal: {{ balanceOf != null ? (balanceOf | numberCommaSeparator) : '0' }} {{symbol}}</p>
+                </div>
+                <div class="mb-1.5 relative">
+                    <input  [(ngModel)]="purchasedAmountInMatic" (ngModelChange)="onModelChange($event)" type="number" id="token" placeholder="0.0" min="0"  class="border-black-1 rounded-md bg-black-2 placeholder:text-gray-7 text-white text-xxs-13 sm:text-sm lg:text-base !leading-none ps-3 pe-16 sm:pe-20 py-3 w-full focus:outline-0 hide-arrows">
+                    <div class="absolute right-3 top-1/2 transform -translate-y-1/2 text-xxs-13 sm:text-sm lg:text-base !leading-none text-white font-normal flex gap-1 sm:gap-1.5 items-center">
+                        <span>{{ isChangeTicker ? tokenData.ticker || coinDetails.tokenTicker: symbol  }}</span>
+                          <div *ngIf="isChangeTicker; else default">
+                            <img [src]="imageUrl || coinDetails.tokenImage" alt="Icon" class="w-4 sm:w-5 h-4 sm:h-5 rounded-full">
+                          </div>
+                    </div>
+                        <ng-template #default>
+                            <img src="assets/images/bnb-logo.png" alt="Icon" class="w-4 sm:w-5 h-4 sm:h-5 rounded-full">
+                        </ng-template>               
+                    </div>
+                <div *ngIf="errorMessage" class="text-red-500">
+                    {{ errorMessage }}
+                  </div><br>
+                  <div *ngIf="!isChangeTicker;else defaultToken" class="text-white text-xxs-15 font-medium leading-none">
+                    @if(!errorMessage && tokenBuyAmount){
+                    {{tokenBuyAmount | numberCommaSeparator}} {{tokenData.ticker || coinDetails.tokenTicker}}
+                    }
+                  </div><br>
+                <div>
+                    <ng-template #defaultToken>
+                        @if(!errorMessage && tokenBuyPolAmount){
+                        <div class="text-white text-xxs-15 font-medium leading-none">
+                            {{tokenBuyPolAmount | numberCommaSeparator}} {{symbol}}
+                        </div>
+                     }
+                    </ng-template>
+                    </div>
+                    <div class="flex items-center relative group inline-block flex-wrap mb-1 lg:mb-2">
+                        <p class="flex items-center text-white gap-2 cursor-pointer">
+                            <span>
+                                <svg class="w-6 h-6 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-width="2" d="M21 12c0 1.2-4.03 6-9 6s-9-4.8-9-6c0-1.2 4.03-6 9-6s9 4.8 9 6Z"/>
+                                    <path stroke="currentColor" stroke-width="2" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                                </svg>
+                        </span>Max 2% of total supply per account.</p>
+
+                        <!-- Tooltip -->
+                        <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 
+                                    hidden group-hover:block bg-black text-white text-sm px-3 py-1 
+                                    rounded-lg shadow-lg max-w-xs text-center break-words z-50">
+                            You can purchase up to 2% of the total token supply per account.
+                        </div>
+                    </div>
+                    <br>
+                <button class="font-syne font-semibold text-sm sm:text-base xl:text-lg xl:leading-normal text-white bg-blue1 hover:bg-blue2 opacity-100 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-500 ease-in-out w-full rounded-md p-2" 
+                    [disabled]="shouldDisableBuyButton()"  
+                    (click)="onBuyButtonClick()" >{{isProcessing() ? 'Processing...' : 'Buy'}}
+                </button>
+            </div>
+        </div>
+        <div *ngIf="selectedTab2 === 1">
+            <div>
+                @if(formattedBalance){
+                      <div class="flex items-center justify-between flex-wrap gap-3 pb-2">
+                    <p class="text-xs font-normal right-5 !leading-none text-gray-3">Bal: {{ formattedBalance != null ? (formattedBalance | numberCommaSeparator) : '0' }} {{tokenData.ticker || coinDetails.tokenTicker}}</p>
+                </div>
+                }
+                <div class="mb-1.5 relative">
+                    <input [(ngModel)]="amountToSellInMatic" (ngModelChange)="setSellTokenValue($event)" type="number" id="token" placeholder="0.0" min="0"  class="border-black-1 rounded-md bg-black-2 placeholder:text-gray-7 text-white text-xxs-13 sm:text-sm lg:text-base !leading-none ps-3 pe-16 sm:pe-20 py-3 w-full focus:outline-0 hide-arrows">
+                    <div class="absolute right-3 top-1/2 transform -translate-y-1/2 text-xxs-13 sm:text-sm lg:text-base !leading-none text-white font-normal flex gap-1 sm:gap-1.5 items-center">
+                        <span>{{tokenData.ticker || coinDetails.tokenTicker}}</span>
+                        @if(imageUrl || coinDetails.tokenImage){
+                        <img  [src]="imageUrl || coinDetails.tokenImage" alt="Icon" class="w-4 sm:w-5 h-4 sm:h-5 rounded-full">
+                        }
+                    </div>
+                </div>
+                @if(errorMessage){
+                <div  class="text-red-500">
+                    {{ errorMessage }}
+                  </div>
+                }<br>
+                  <div class="text-white text-xxs-15 font-medium leading-none">
+                    @if(!errorMessage && tokenSellAmount){
+                    {{tokenSellAmount }} {{symbol}}
+                    }
+                  </div>
+                  <br>
+                <div class="flex items-center relative group inline-block flex-wrap gap-1.5 mb-5 lg:mb-6">
+                    <p class="flex items-center text-white gap-2 cursor-pointer">
+                            <span>
+                                <svg class="w-6 h-6 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-width="2" d="M21 12c0 1.2-4.03 6-9 6s-9-4.8-9-6c0-1.2 4.03-6 9-6s9 4.8 9 6Z"/>
+                                    <path stroke="currentColor" stroke-width="2" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                                </svg>
+                        </span>Max 0.5% of total supply per transaction.”</p>
+
+                        <!-- Tooltip -->
+                        <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 
+                                    hidden group-hover:block bg-black text-white text-sm px-3 py-1 
+                                    rounded-lg shadow-lg max-w-xs text-center break-words z-50">
+                            You can sell a maximum of 0.5% of the total token supply per transaction.
+                        </div>
+                </div>
+                <button class="font-syne font-semibold text-sm sm:text-base xl:text-lg xl:leading-normal text-white bg-blue1 hover:bg-blue2 opacity-100 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-500 ease-in-out w-full rounded-md p-2"  [disabled]="shouldDisableSellButton()" (click)="onSellButtonClick()" >{{isProcessing() ? 'Processing...' : 'Sell'}}</button>
+            </div>
+        </div>
+    </div>
+    <!-- <div class="bg-gray-2 rounded-xl sm:rounded-2xl p-4 sm:p-5 mb-4"> -->
+        <!-- <h4 class="text-sm md:text-base font-semibold !leading-none text-white pb-4 md:pb-5">Bonding curve progress : {{ (bondingCurve ) ? (bondingCurve ) : '0' }}%</h4>
+        <div class="bg-gray-11 w-full rounded-md h-2 md:h-2.5 mb-4 md:mb-5">
+            <div class="bg-blue1 rounded-md h-2 md:h-2.5" [style.width]="progressPercentage"></div>
+        </div>
+        <div *ngIf="isBondingCurveLoaded">
+        <div *ngIf="bondingCurve != 100" class="text-xs text-white">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+            <span>{{totalBNB | decimalCut:5}} {{symbol}} in bonding curve</span>
+            <span>${{totalBNBinUSDT | decimalCut:3}} to graduate</span>
+            </div>
+        </div>
+        <div *ngIf="bondingCurve == 100" class="text-xs text-white">
+            <div class="text-center">
+            <span class="text-green-400 font-medium">Graduated!</span>
+            </div>
+        </div>
+        </div> -->
+
+        <!-- <div class="flex flex-col gap-2">
+            <p class="text-xxs-10 font-normal leading-normal text-white">
+                When the market cap reaches $0 all the liquidity from the bonding curve will be deposited into the Pancake Swap Dex and burned. progression increases as the price goes up.
+            </p>
+            <p class="text-xxs-10 font-normal leading-normal text-white">
+                There are <span class="font-semibold">{{available_token | numberSuffix}} tokens</span> still available for sale in the bonding curve and there is {{balance_token | decimalCut:3 }} {{symbol}} in the bonding curve.
+            </p>
+        </div> -->
+    <!-- </div> -->
+    <div class="bg-gray-2 rounded-xl sm:rounded-2xl p-4 sm:p-5 mb-4">
+        <h4 class="text-sm md:text-base font-semibold !leading-none text-white pb-4 md:pb-5">King of the hill progress : {{ kingOfHillPercentage | decimalCut:2 }}%</h4>
+        <div class="bg-gray-11 w-full rounded-md h-2 md:h-2.5 mb-4 md:mb-5">
+            <div class="bg-blue1 rounded-md h-2 md:h-2.5" [style.width]="kingOfHillPercentage"></div>
+        </div>
+        <div *ngIf="!crowned">
+            <p class="text-xs font-normal leading-normal text-white">
+                dethrone the current king at ${{marketCap | numberSuffix}} market cap
+            </p>
+        </div>
+        <div *ngIf="crowned">
+            <p class="text-xs font-normal leading-normal text-white">
+                crowned king of the hill on <span class="font-semibold">{{crownedTime}}</span>
+            </p>
+        </div>
+    </div>
+    <div class="bg-gray-2 rounded-xl sm:rounded-2xl p-4 sm:p-5 mb-4">
+        <h4 class="text-xxs-15 md:text-base xl:text-lg font-semibold text-white !leading-none mb-3.5">Overview</h4>
+        <div>
+            <div class="flex flex-wrap items-center gap-5 pb-4 sm:pb-5">
+                @if(isLoading){
+                <div  class="loader w-16 h-16 md:w-20 md:h-20 lg:w-24.5 lg:h-24.5 flex items-center justify-center">
+                    <div class="spinner"></div>
+                  </div>
+                }
+                @if(imageUrl || coinDetails.tokenImage){
+                <img  [src]="imageUrl || coinDetails.tokenImage"  class="img-fluid w-16 md:w-20 h-16 md:h-20" onerror="this.src='assets/images/skateboard.gif';">
+                }
+                <div class="flex flex-col gap-2.5">
+                    <div class="flex flex-col gap-1.5">
+                        <p class="text-xs font-normal text-black-6 !leading-none">Coin name</p>
+                        <p class="text-sm lg:text-base font-medium text-white leading-normal xl:!leading-none">{{tokenData.name || coinDetails.tokenName || '-'}}</p>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <p class="text-xs font-normal text-black-6 !leading-none">Ticker</p>
+                        <p class="text-sm lg:text-base font-medium text-white !leading-none">{{tokenData.ticker || coinDetails.tokenTicker || '-' }}</p>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <p class="text-xs font-normal text-black-6 !leading-none pb-2">Description</p>
+                <p class="text-xs font-normal text-gray-3">
+                    {{tokenData.description || coinDetails.description || '-'}}
+                </p>
+            </div>
+        </div>
+    </div>
+    

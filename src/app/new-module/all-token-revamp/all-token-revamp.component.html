@@ -1,0 +1,170 @@
+<section class="lol-memecoins relative z-40">
+    <div class="blurbg blur8 left-[-51px] top-[202px]"></div>
+    <div class="blurbg blur1 right-[-182px] top-[312px]"></div>
+    <div class="container">
+        <div class="py-6 lg:py-8 pl-6 lg:pl-7 pr-3 rounded-[20px] bg-blue1/2 border border-blue1/50">
+            <div class="flex gap-6 sm:gap-6 pb-5 sm:pb-6 md:pb-8 xl:pb-10 w-full justify-center items-center">
+                <div class="flex gap-4 lg:gap-5 xl:gap-6 flex-wrap">
+                    <!-- Search Bar -->
+                    <div class="relative rounded-[10px] bg-blue1/20 border border-blue1/30 flex items-center gap-1.5 sm:gap-2.5 lg:gap-3.5 py-2 lg:py-3 px-3 lg:px-4 w-42 sm:w-48 lg:w-[300px] xl:w-[356px]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
+                            <path d="M18.5 19L22 22.5M21 12C21 6.75329 16.7467 2.5 11.5 2.5C6.25329 2.5 2 6.75329 2 12C2 17.2467 6.25329 21.5 11.5 21.5C16.7467 21.5 21 17.2467 21 12Z" stroke="white" stroke-opacity="0.8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <input type="text" [formControl]="searchControl" placeholder="Search and discover meme coins" class="bg-transparent focus-visible:outline-0 text-white placeholder:text-white/80 text-sm sm:text-base w-full">
+                        <!-- Close Icon (only show if value exists) -->
+                        <button *ngIf="searchControl.value"
+                                type="button"
+                                (click)="clearSearch()"
+                                class="absolute right-3 text-white/70 hover:text-white transition">
+                            ✕
+                        </button>
+                    </div>
+                    <!-- Toggle Filter -->
+                    <div class="">
+                        <div class="relative inline-block w-48">
+                            <div class="relative w-full sm:w-auto">
+                            <!-- Dropdown Button -->
+                            <button 
+                                type="button"
+                                (click)="toggleDropdown()"
+                                class="flex justify-between items-center bg-transparent text-white text-sm font-medium rounded-[10px] border border-blue1/40 px-5 py-[14px] w-full">
+                                {{ selectedLabel || 'Select option' }}
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+
+                            <!-- Dropdown Menu -->
+                            <div 
+                                *ngIf="isOpen" 
+                                #dropdownMenu
+                                class="absolute mt-2 w-full sm:w-48 rounded-lg border border-blue1/40 bg-[#1a1a1a] shadow-lg z-50">
+                                <ul class="py-2">
+                                <li 
+                                    *ngFor="let option of options"
+                                    (click)="selectOption(option)"
+                                    class="px-4 py-2 text-sm text-white cursor-pointer"
+                                    [ngClass]="{
+                                    'bg-blue1/30': selectedLabel === option.label, 
+                                    'hover:bg-blue1/30': true
+                                    }">
+                                    {{ option.label }}
+                                </li>
+                                </ul>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Checkbox Filter -->
+                    <div class="rounded-[10px] border border-blue1/40 flex items-center gap-2 lg:gap-3 py-2 sm:py-2.5 px-3 lg:px-4">
+                        <label class="flex gap-3 items-center cursor-pointer">
+                            <input type="checkbox" [formControl]="isListedControl" class="peer hidden">
+                            <div class="w-5 h-5 sm:w-[25px] sm:h-[25px] rounded border border-blue1 flex items-center justify-center peer-checked:border-blue1 peer-checked:bg-blue1 transition">
+                                <svg *ngIf="isListedControl.value" class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <span class="text-white text-sm font-semibold">Listed on PancakeSwap</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="alltokenlist-scroll"
+                infiniteScroll
+                [infiniteScrollDistance]="2"
+                [infiniteScrollThrottle]="300"
+                (scrolled)="seeMoreTokens()"
+                [scrollWindow]="false">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-5 md:gap-y-6 lg:gap-x-6 lg:gap-y-7 auto-rows-fr"
+                >
+                    <div *ngFor="let token of allTokenList; trackBy: trackByToken" (click)="navigateToCoinDetail(token.tokenWalletAddress)" class=" w-full block">
+                        <div class="border border-blue1/50 bg-blue1/10 rounded-[12px] relative flex lol-card w-full min-w-0">
+                            @if(token.isVerified){
+                                <span class="absolute right-[-12px] top-[-12px]">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="29" height="29" viewBox="0 0 29 29" fill="none">
+                                        <path d="M22.6553 22.6668H22.6663H22.6553ZM22.6553 22.6668C21.9288 23.3872 20.6122 23.2078 19.6889 23.2078C18.5556 23.2078 18.0098 23.4295 17.201 24.2383C16.5123 24.9271 15.589 26.1668 14.4997 26.1668C13.4104 26.1668 12.4871 24.9271 11.7983 24.2383C10.9895 23.4295 10.4437 23.2078 9.31041 23.2078C8.38713 23.2078 7.07055 23.3872 6.34408 22.6668C5.61179 21.9407 5.792 20.6186 5.792 19.6894C5.792 18.5151 5.53519 17.9752 4.69895 17.1389C3.455 15.895 2.83303 15.273 2.83301 14.5002C2.83302 13.7272 3.45498 13.1053 4.69892 11.8614C5.44541 11.1149 5.792 10.3752 5.792 9.3109C5.792 8.38759 5.61258 7.07099 6.33301 6.34451C7.05918 5.61224 8.38121 5.79247 9.31043 5.79247C10.3747 5.79247 11.1144 5.4459 11.8608 4.69943C13.1048 3.45547 13.7268 2.8335 14.4997 2.8335C15.2726 2.8335 15.8945 3.45547 17.1384 4.69943C17.8848 5.44574 18.6244 5.79247 19.6889 5.79247C20.6122 5.79247 21.9289 5.61304 22.6554 6.3335C23.3876 7.05966 23.2073 8.38168 23.2073 9.3109C23.2073 10.4852 23.4642 11.0251 24.3004 11.8614C25.5444 13.1053 26.1663 13.7272 26.1663 14.5002C26.1663 15.273 25.5444 15.895 24.3004 17.1389C23.4641 17.9752 23.2073 18.5151 23.2073 19.6894C23.2073 20.6186 23.3876 21.9407 22.6553 22.6668Z" fill="#E8C700"/>
+                                        <path d="M11 15.5418C11 15.5418 12.4 16.3022 13.1 17.4167C13.1 17.4167 15.2 13.0417 18 11.5834" stroke="black" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                            }
+                            <img [src]="token.tokenImage" alt="lol" width="160" height="160" class="img-fluid w-[130px] h-[184px] xl:w-[164px] xl:h-[184px] object-cover rounded-bl-[12px] rounded-tl-[12px]"
+                            loading="lazy" />
+                            <div class="flex flex-col py-2.5 px-3 w-[calc(100%-130px)] xl:w-[calc(100%-164px)]">
+                                <div class="flex justify-between items-center gap-1 sm:gap-2 w-full pb-1 sm:pb-2.5">
+                                    <div class="flex justify-between items-center gap-1.5">
+                                        <img [src]="token.userId.profilePicture" alt="profile" width="20" height="20" class="img-fluid w-4 h-4 sm:w-5 sm:h-5 rounded-full object-cover" />
+                                        <div>
+                                            <h6 (click)="navigateToProfile(token.userId.walletAddress); $event.stopPropagation()" class="text-[10px] lg:text-xs text-blue1 font-bold cursor-pointer">{{token.userId.username}}</h6>
+                                            <p class="text-[8px] text-white/80 font-medium">Created By</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-[10px] xl:text-xs text-white/80 font-medium">{{token.formattedDate}}</p>
+                                </div>
+                                <hr class="border-0 h-[1px] bg-white/20 mb-1 sm:mb-2.5" />
+                                <h5 class="text-white text-xs sm:text-sm xl:text-base leading-normal  pb-0.5 sm:pb-1.5 font-bold">{{token.tokenName}}</h5>
+                                <div class="flex flex-col justify-between h-full pb-0.5">
+                                    <p class="text-white/80 text-xs leading-[14px] mb-1 line-clamp-2">{{token.description}}</p>
+                                    <div class="flex gap-4 justify-between items-center">
+                                        <div class="w-full bg-white rounded-[10px] h-1.5">
+                                            <div class="bg-green-1 h-1.5 rounded-full" style="width: 85%"></div>
+                                        </div>
+                                        <span class="text-[10px] lg:text-xs font-bold text-green-1">85%</span>
+                                    </div>
+                                    <div class="flex justify-between items-center gap-1 sm:gap-2">
+                                        <div class="flex justify-between gap-1">
+                                            <div class="flex flex-col justify-between gap-0.5">
+                                                <h6 class="whitespace-nowrap text-xs sm:text-sm text-blue1 font-bold !leading-4">$ {{token.marketCap | decimalCut:2}}</h6>
+                                                <p class="text-[9px] xl:text-xs text-white font-normal !leading-[8px] flex gap-1 items-center">Market CAP 
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="11" height="10" viewBox="0 0 11 10" fill="none">
+                                                        <g clip-path="url(#clip0_4372_203)">
+                                                            <path d="M5.66642 9.16671C7.96761 9.16671 9.83309 7.30123 9.83309 5.00004C9.83309 2.69885 7.96761 0.833374 5.66642 0.833374C3.36524 0.833374 1.49976 2.69885 1.49976 5.00004C1.49976 7.30123 3.36524 9.16671 5.66642 9.16671Z" stroke="#E8C700" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                                            <path d="M5.66675 6.66667V4.79167" stroke="#E8C700" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                                            <path d="M5.66675 3.33821V3.33405" stroke="#E8C700" stroke-linecap="round" stroke-linejoin="round"/>
+                                                        </g>
+                                                        <defs>
+                                                            <clipPath id="clip0_4372_203">
+                                                            <rect width="10" height="10" fill="white" transform="translate(0.666748)"/>
+                                                            </clipPath>
+                                                        </defs>
+                                                    </svg>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="flex flex-col justify-between items-end gap-0.5">
+                                            <h6 class="whitespace-nowrap text-xs sm:text-sm text-blue1 font-bold !leading-4">$ {{token.tradingVolume | decimalCut:2}}</h6>
+                                            <p class="text-[9px] xl:text-xs text-white font-normal !leading-[8px] flex gap-1 items-center">Trading Vol
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="11" height="10" viewBox="0 0 11 10" fill="none">
+                                                        <g clip-path="url(#clip0_4372_203)">
+                                                            <path d="M5.66642 9.16671C7.96761 9.16671 9.83309 7.30123 9.83309 5.00004C9.83309 2.69885 7.96761 0.833374 5.66642 0.833374C3.36524 0.833374 1.49976 2.69885 1.49976 5.00004C1.49976 7.30123 3.36524 9.16671 5.66642 9.16671Z" stroke="#E8C700" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                                            <path d="M5.66675 6.66667V4.79167" stroke="#E8C700" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                                            <path d="M5.66675 3.33821V3.33405" stroke="#E8C700" stroke-linecap="round" stroke-linejoin="round"/>
+                                                        </g>
+                                                        <defs>
+                                                            <clipPath id="clip0_4372_203">
+                                                            <rect width="10" height="10" fill="white" transform="translate(0.666748)"/>
+                                                            </clipPath>
+                                                        </defs>
+                                                    </svg>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    <div *ngIf="isSearching$ | async" class="flex justify-center py-4  w-full">
+                        <p class="flex items-center justify-center mt-2 w-max mx-auto  uppercase text-sm md:text-base xl:text-lg font-semibold hover:text-black-1 hover:bg-yellow-2 bg-blue2 text-yellow-2 border hover:border-white border-yellow-2 hover:shadow-custom-white shadow-custom-yellow rounded-lg !leading-none px-4 sm:px-5 xl:px-6 py-2.5 xl:py-3.5 transition-all duration-500 ease-in-out h-9">Loading more...</p>
+                    </div>
+                    <div *ngIf="allTokenList.length === 0 && !(isSearching$ | async)" class="flex justify-center py-4">
+                        <p class="flex items-center justify-center mt-2 w-max mx-auto  uppercase text-sm md:text-base xl:text-lg font-semibold hover:text-black-1 hover:bg-yellow-2 bg-blue2 text-yellow-2 border hover:border-white border-yellow-2 hover:shadow-custom-white shadow-custom-yellow rounded-lg !leading-none px-4 sm:px-5 xl:px-6 py-2.5 xl:py-3.5 transition-all duration-500 ease-in-out">No tokens found</p>
+                    </div>
+            </div>
+            
+            <!-- <div *ngIf="isSearching$ | async" class="flex items-center justify-center mt-10 w-max mx-auto  uppercase text-sm md:text-base xl:text-lg font-semibold hover:text-black-1 hover:bg-yellow-2 bg-blue2 text-yellow-2 border hover:border-white border-yellow-2 hover:shadow-custom-white shadow-custom-yellow rounded-lg !leading-none px-4 sm:px-5 xl:px-6 py-2.5 xl:py-3.5 transition-all duration-500 ease-in-out">Searching...</div> -->
+            
+            
+        </div>
+    </div>
+</section>

@@ -1,0 +1,66 @@
+<section class="pt-8 sm:pt-10 lg:pt-12 pb-10 sm:pb-16 lg:pb-20 xl:pb-24 relative details-main overflow-hidden">
+    <div class="container">
+        <div class="flex gap-5 flex-wrap lg:flex-nowrap">
+               <div class="w-full">
+                   <app-token-basic-details-new></app-token-basic-details-new>
+                   <app-candlestick-chart></app-candlestick-chart>
+
+                   <div class="py-10 flex gap-4 justify-center">
+                        <h4 class="text-sm md:text-base font-regular !leading-none text-white">Marketing Cap Progress: {{ (boundingCurveValue ) ? (boundingCurveValue ) : '0' }}%</h4>
+                        <div class="flex flex-col gap-1.5 w-[320px]">
+                            <div class="bg-white w-full rounded-md h-3 md:h-3.5">
+                                <div class="bg-blue1 rounded-md h-3 md:h-3.5" [style.width]="progressPercentage"></div>
+                            </div>
+                            <div>
+                                <div  *ngIf="boundingCurveValue != 100" class="text-[11px] text-white flex flex-wrap items-center justify-between gap-1">
+                                    <span>{{totalBNB | decimalCut:5}} BNB in bonding curve</span>
+                                    <span>${{totalBNBinUSDT | decimalCut:3}} to graduate</span>
+                                </div>
+                                 <!-- <div *ngIf="boundingCurveValue == 100" class="text-xs text-white">
+                                    <div class="text-center">
+                                    <span class="text-green-400 font-medium">Graduated!</span>
+                                    </div>
+                                </div> -->
+                            </div>
+                        </div>
+
+    </div>
+
+    <div class="bg-gray-2 rounded-xl sm:rounded-2xl p-5">
+                <div class="tabs">
+                            <div class="flex items-center gap-2 pb-4">
+                            <!-- Tab Selector -->
+                            <div
+                                *ngFor="let tab of tabs"
+                                (click)="selectTab(tab.key)"
+                                [ngClass]="{
+                                'text-[#e4c406] underline': selectedTab1() === tab.key,
+                                'text-[#FFF]': selectedTab1() !== tab.key
+                                }"
+                                class="font-semibold text-base leading-none cursor-pointer pb-2 pt-2 px-1 text-center flex justify-center items-center transition-colors duration-300"
+                            >
+                                {{ tab.title }}
+                            </div>
+                        </div>
+                </div>
+                <div class="flex flex-col gap-5">
+                    <app-thread-revamp *ngIf="selectedTab1() === ThreadTradesEnum.thread" [activeTab]="selectedTab1()" [tokenAddress]="tokenAddress"></app-thread-revamp>
+                    <app-trades-revamp *ngIf="selectedTab1() === ThreadTradesEnum.trades" [activeTab]="selectedTab1()"></app-trades-revamp>
+                    <button (click)="openModal()" *ngIf="selectedTab1() === ThreadTradesEnum.thread" class="bg-blue1 text-white rounded-md py-2 px-4 hover:bg-blue2 border border-blue1 hover:shadow-lg hover:shadow-blue1/50 transition-all duration-500 ease-in-out">Post a reply</button>
+
+                    <app-comment-modal
+                        *ngIf="isModalOpen"
+                        [tokenAddress]="tokenAddress"
+                        (closeModal)="closeModal()">
+                    </app-comment-modal>
+                </div>
+              </div>
+              </div>
+              <div class="w-calc514">
+                <app-place-trades></app-place-trades>
+                <app-holders-distribution [tokenAddress]="tokenAddress"></app-holders-distribution>
+              </div>
+           </div>
+    </div>
+</section>
+<app-footer-revamp></app-footer-revamp>

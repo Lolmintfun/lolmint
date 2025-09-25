@@ -1,0 +1,94 @@
+<div >
+
+    <!-- <div class="flex flex-col color text-white p-3 mb-3 rounded-lg max-w-fit">
+        <div class="flex flex-col justify-start px-3">
+            <div class="flex flex-row justify-between">
+                <p class="mr-4">Filter by following</p>
+                <label class="switch m-2">
+                    <input type="checkbox" [(ngModel)]="followers" (change)="applyFilter()" [disabled]="!isWalletConnected">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div *ngIf="!isWalletConnected">
+                <p class="text-gray-1 text-xs">Connect your wallet</p>
+            </div>
+          
+        </div>
+      
+        <hr class=" border(59,30,110) line my-2">
+
+        <div class="flex flex-col justify-start px-3">
+            <div class="flex flex-row justify-between">
+                <p class="mr-4">Filter by size</p>
+                <label class="switch m-2">
+                    <input type="checkbox" (change)="sizeFilter()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div *ngIf="sizeChecked" class="relative flex items-center mt-2">
+                  <img 
+                      src="assets/images/bnb-logo.png" 
+                      alt="Icon" 
+                      class="absolute left-2 top-1/2 transform -translate-y-1/2 w-4 sm:w-5 h-4 sm:h-5 rounded-full"
+                    >
+                <input type="text" [(ngModel)]="size" (keydown)="inputValidationService.restrictionToNumbers($event, size)" (input)="applyFilter()" class="pl-10 pr-2 size py-1 rounded w-full flex items-center" placeholder="Enter text">
+            </div>                            
+            <div *ngIf="size !== ''">
+                <p class="text-gray-1 text-xs mt-2">({{trades.length}} trades of size greater than {{size}} POL)</p>
+            </div>
+          
+        </div>
+    </div> -->
+       
+    <div class="mb-3 lg:mb-0">
+        <div  *ngIf="trades.length > 0; else noData" class="overflow-auto bg-gray-2 rounded-xl sm:rounded-2xl mb-5 md:mb-6 lg:mb-8">
+                <table class="table-auto w-full min-w-max">
+                <thead>
+                    <tr class="text-sm lg:text-xxs-15 xl:text-base font-medium text-[#c7c5c5] border-b border-[#e4c406]/50 !leading-none">
+                    <th class="p-4 lg:pb-4 lg:p-5 text-start">Account</th>
+                    <th class="p-4 lg:pb-4 lg:p-5 text-start">
+                        <p class="flex items-center">Date
+                        <span (click)="switchFormat()" class="inline-block hover:cursor-pointer">
+                        <svg class="w-4 h-4 mb-1 text-start" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.651 7.65a7.131 7.131 0 0 0-12.68 3.15M18.001 4v4h-4m-7.652 8.35a7.13 7.13 0 0 0 12.68-3.15M6 20v-4h4"/>
+                          </svg>  
+                        </span>  
+                        </p>                      
+                    </th>
+                    <th class="p-4 lg:pb-4 lg:p-5 text-start">Type</th>
+                    <th class="p-4 lg:pb-4 lg:p-5 text-start">{{symbol}}</th>
+                    <th class="p-4 lg:pb-4 lg:p-5 text-start">{{tokenTicker}}</th>
+                    <th class="p-4 lg:pb-4 lg:p-5 text-center">TXN</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[#e4c406]/50">
+                    <tr *ngFor="let trade of trades" class="text-sm lg:text-xxs-15 xl:text-base font-normal text-white !leading-none">
+                    <td class="px-4 lg:px-5 py-3.5 lg:py-4">
+                        <div class="flex items-center">
+                            <img src="{{trade.userId.profilePicture}}" alt="token-id" class="w-4 h-4">
+                            <span (click)="navigateToProfile(trade.userId.walletAddress);" class="font-medium pl-1.5 hover:underline cursor-pointer">{{trade.userId.username}}</span>
+                        </div>
+                    </td>
+                    <td class="px-4 lg:px-5 py-3.5 lg:py-4">{{trade.tradedOn | customdateformat : isSwitchFormat}}</td>
+                    <td class="px-4 lg:px-5 py-3.5 lg:py-4">
+                        <span [ngClass]="{'text-green-500': trade.tradeMethod === 'Buy', 'text-red-500': trade.tradeMethod === 'Sell'}">
+                            {{ trade.tradeMethod }}
+                        </span>
+                    </td>
+                    <td class="px-4 lg:px-5 py-3.5 lg:py-4">{{trade.native | decimalCut:6 }}</td>
+                    <td class="px-4 lg:px-5 py-3.5 lg:py-4">{{trade.token | numberSuffix}}</td>
+                    <td class="px-4 lg:px-5 py-3.5 lg:py-4 text-center"><a [href]="transactionHashURL + trade.transactionHash" target="_blank" class="hover:underline">{{trade.transactionHash | truncatePipe}}</a></td>
+                    </tr>
+                    
+                </tbody>
+                </table>
+        </div>
+        <ng-template #noData>
+            <div class="bg-gray-2 rounded-xl sm:rounded-2xl flex flex-col gap-5 lg:gap-6 p-4 sm:p-5">
+                <div class="text-center text-gray-500 text-lg font-semibold">
+                    No Data Found
+                </div>
+            </div>
+        </ng-template>
+    </div>
+</div>

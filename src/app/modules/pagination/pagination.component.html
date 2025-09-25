@@ -1,0 +1,33 @@
+<div class="container pagination-container">
+  <ul class="pagination">
+    <!-- Previous Button -->
+    <li
+      class="text-xs sm:text-sm md:text-base xl:text-lg font-semibold text-white rounded-lg transition-all duration-500 ease-in-out py-1.5 sm:py-2 md:py-3 px-2 sm:px-3 md:px-4 cursor-pointer"
+      (click)="onPreviousClick()"
+      [class.disabled]="currentPage <= 1"
+    >
+      Previous
+    </li>
+
+    <!-- Page Numbers -->
+    <li
+    *ngFor="let page of visiblePages"
+    [class.active]="page === currentPage"
+    [class.disabled]="page === '...'"
+    (click)="onPageClick(page)"
+    class="text-xs sm:text-sm md:text-base xl:text-lg font-semibold text-white rounded-lg transition-all duration-500 ease-in-out py-1.5 sm:py-2 md:py-3 px-2 sm:px-3 md:px-4 cursor-pointer"
+  >
+    {{ page }}
+  </li>
+    <!-- Next Button -->
+    <li
+      class="text-xs sm:text-sm md:text-base xl:text-lg font-semibold text-white rounded-lg transition-all duration-500 ease-in-out py-1.5 sm:py-2 md:py-3 px-2 sm:px-3 md:px-4 cursor-pointer"
+      (click)="onNextClick()"
+      [class.disabled]="currentPage >= totalPages"
+    >
+      Next
+    </li>
+  </ul>
+</div>
+
+

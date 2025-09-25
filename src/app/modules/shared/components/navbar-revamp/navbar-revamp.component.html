@@ -1,0 +1,176 @@
+<nav 
+  [ngClass]="{
+    'fixed top-0 left-0 right-0 shadow-lg bg-[#070709] translate-y-0 opacity-100': isScrolled,
+    'relative translate-y-0 opacity-100': !isScrolled
+  }"
+  class="z-[60] py-3 sm:py-4 xl:py-[18px] px-4 sm:px-7 md:px-9 lg:px-12 xl:px-15 flex items-center justify-between border-b border-gray-6 transition-all duration-500 ease-in-out">
+  <div class="flex gap-8 xl:gap-12 2xl:gap-15">
+    <a (click)="goBack()">
+      <img src="assets/images/logo.svg" alt="LolMint Fun Logo" class="img-fluid w-28 md:w-30 xl:w-[124px] h-auto hover:cursor-pointer">
+    </a>
+  </div>
+
+  <!-- Menu Toggle for Mobile -->
+  <div class="block lg:hidden">
+    <button
+      type="button"
+      class="relative inline-flex items-center justify-center rounded-md p-1.5 text-white bg-blue2 hover:bg-yellow-2 focus:bg-yellow-2 border border-blue1 hover:text-white focus:outline-none transition-all duration-500 ease-in-out"
+      (click)="toggleMenu()"
+      aria-controls="menu"
+      [attr.aria-expanded]="menuOpen"
+      aria-label="Toggle navigation menu"
+    >
+      <span class="sr-only">Toggle menu</span>
+      <!-- Menu Icon (Hamburger) -->
+      <svg *ngIf="!menuOpen" class="menu-icon block h-5 sm:h-6 w-5 sm:w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+      </svg>
+      <!-- Close Icon -->
+      <svg *ngIf="menuOpen" class="close-icon block h-5 sm:h-6 w-5 sm:w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Navigation Menu -->
+  <div
+    [ngClass]="{'hidden': !menuOpen, 'lg:flex': true}"
+    class="absolute lg:bg-transparent bg-gray-2 w-full left-0 top-full lg:relative lg:inline-block lg:w-auto lg:left-auto lg:top-auto px-4 sm:px-7 md:px-9 pt-4 pb-6 lg:p-0 z-50 border-b border-gray-6 lg:border-0"
+    id="menu"
+  >
+    <div class="nav-menu flex items-start lg:items-center justify-start lg:justify-between flex-col lg:flex-row flex-wrap gap-5 xl:gap-7">
+
+      <div class="flex gap-4 md:gap-6 lg:gap-8 mr-4 md:mr-10 lg:mr-16 xl:mr-20">
+        <a class="text-base md:text-lg xl:text-xl font-semibold leading-none text-white hover:text-blue1 transition-all duration-500 ease-in-out block cursor-pointer">Mint</a>
+        <a class="text-base md:text-lg xl:text-xl font-semibold leading-none text-white hover:text-blue1 transition-all duration-500 ease-in-out block cursor-pointer">Trade</a>
+        <a class="text-base md:text-lg xl:text-xl font-semibold leading-none text-white hover:text-blue1 transition-all duration-500 ease-in-out block cursor-pointer font-">Earn</a>
+      </div>
+          <div class="social-share flex gap-2 sm:gap-4">
+            <a href= {{telegram}} target="_blank" class="transition-all duration-500 ease-in-out hover:bg-yellow-2 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 49" fill="none" class="w-6 sm:w-8 md:w-10 lg:w-11 xl:w-50 h-6 sm:h-8 md:h-10 lg:h-11 xl:h-50">
+                    <path d="M0.5 24.5C0.5 11.2452 11.2452 0.5 24.5 0.5H25.5C38.7548 0.5 49.5 11.2452 49.5 24.5C49.5 37.7548 38.7548 48.5 25.5 48.5H24.5C11.2452 48.5 0.5 37.7548 0.5 24.5Z" fill="#E8C700" fill-opacity="0.5"/>
+                    <path d="M0.5 24.5C0.5 11.2452 11.2452 0.5 24.5 0.5H25.5C38.7548 0.5 49.5 11.2452 49.5 24.5C49.5 37.7548 38.7548 48.5 25.5 48.5H24.5C11.2452 48.5 0.5 37.7548 0.5 24.5Z" stroke="#E8C700"/>
+                    <path d="M20.4174 27.6813L20.0204 33.2653C20.5884 33.2653 20.8344 33.0213 21.1294 32.7283L23.7925 30.1833L29.3106 34.2243C30.3226 34.7883 31.0357 34.4913 31.3087 33.2933L34.9308 16.3214L34.9318 16.3204C35.2528 14.8244 34.3907 14.2394 33.4047 14.6064L12.1142 22.7574C10.6612 23.3214 10.6832 24.1314 11.8672 24.4984L17.3103 26.1913L29.9536 18.2804C30.5486 17.8864 31.0897 18.1044 30.6446 18.4984L20.4174 27.6813Z" fill="white"/>
+                  </svg>
+            </a>
+            <a href={{twitter}} target="_blank" class="transition-all duration-500 ease-in-out hover:bg-yellow-2 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 49" fill="none" class="w-6 sm:w-8 md:w-10 lg:w-11 xl:w-50 h-6 sm:h-8 md:h-10 lg:h-11 xl:h-50">
+                    <path d="M0.5 24.5C0.5 11.2452 11.2452 0.5 24.5 0.5H25.5C38.7548 0.5 49.5 11.2452 49.5 24.5C49.5 37.7548 38.7548 48.5 25.5 48.5H24.5C11.2452 48.5 0.5 37.7548 0.5 24.5Z" fill="#E8C700" fill-opacity="0.5"/>
+                    <path d="M0.5 24.5C0.5 11.2452 11.2452 0.5 24.5 0.5H25.5C38.7548 0.5 49.5 11.2452 49.5 24.5C49.5 37.7548 38.7548 48.5 25.5 48.5H24.5C11.2452 48.5 0.5 37.7548 0.5 24.5Z" stroke="#E8C700"/>
+                    <path d="M26.6881 22.7389L35.2504 13H33.2214L25.7868 21.4562L19.8488 13H13L21.9794 25.7872L13 36H15.0291L22.8802 27.07L29.1512 36H36L26.6881 22.7389ZM23.909 25.8999L22.9992 24.6266L15.7602 14.4946H18.8768L24.7187 22.6714L25.6285 23.9448L33.2224 34.5733H30.1058L23.909 25.8999Z" fill="white"/>
+                  </svg>
+            </a>
+            <!-- TikTok Icon -->
+            <a href={{tiktok}} target="_blank" class="transition-all duration-500 ease-in-out hover:bg-yellow-2 rounded-full">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 49" fill="none" class="w-6 sm:w-8 md:w-10 lg:w-11 xl:w-50 h-6 sm:h-8 md:h-10 lg:h-11 xl:h-50">
+                <path d="M0.5 24.5C0.5 11.2452 11.2452 0.5 24.5 0.5H25.5C38.7548 0.5 49.5 11.2452 49.5 24.5C49.5 37.7548 38.7548 48.5 25.5 48.5H24.5C11.2452 48.5 0.5 37.7548 0.5 24.5Z" fill="#E8C700" fill-opacity="0.5"/>
+                <path d="M0.5 24.5C0.5 11.2452 11.2452 0.5 24.5 0.5H25.5C38.7548 0.5 49.5 11.2452 49.5 24.5C49.5 37.7548 38.7548 48.5 25.5 48.5H24.5C11.2452 48.5 0.5 37.7548 0.5 24.5Z" stroke="#E8C700"/>
+                <path d="M32 20.5C29.5 20.5 27.5 18.5 27.5 16H24V31C24 32.1046 23.1046 33 22 33C20.8954 33 20 32.1046 20 31C20 29.8954 20.8954 29 22 29V25.5C18.9624 25.5 16.5 27.9624 16.5 31C16.5 34.0376 18.9624 36.5 22 36.5C25.0376 36.5 27.5 34.0376 27.5 31V21.1C28.5252 21.735 29.7326 22.1 31 22.1V20.5H32Z" fill="white"/>
+            </svg>
+            </a>
+          </div>
+      <!-- Menu Links -->
+      <!-- <a *ngIf="walletConnected" (click)="goToReferral()" class="text-sm md:text-base xl:text-lg leading-none font-normal text-white hover:text-blue1 transition-all duration-500 ease-in-out block cursor-pointer">Referral</a> -->
+
+      <!-- Wallet Connection / Profile -->
+      <div>
+        <!-- Connect Wallet Button -->
+        <div *ngIf="!walletConnected">
+          <button
+            (click)="openConnectWallet()"
+            class="text-sm md:text-base xl:text-lg leading-normal font-semibold text-black-1 bg-yellow-2 hover:bg-blue2 hover:text-white border border-blue1 transition-all duration-500 ease-in-out rounded-lg py-1.5 sm:py-2 xl:py-2.5 px-3 sm:px-4 xl:px-4"
+            aria-label="Connect to MetaMask"
+          >
+            Connect Wallet
+          </button>
+        </div>
+
+        <!-- Switch Network Button -->
+        <div *ngIf="walletConnected && isUnsupportedNetwork">
+          <button
+            (click)="switchNetwork()"
+            class="text-sm md:text-base xl:text-lg leading-normal font-semibold text-black-1 bg-yellow-2 hover:bg-blue2 hover:text-white border border-blue1 transition-all duration-500 ease-in-out rounded-lg py-1.5 sm:py-2 xl:py-2.5 px-3 sm:px-4 xl:px-7"
+            aria-label="Switch Network"
+          >
+            Switch Network
+          </button>
+        </div>
+
+        <!-- Profile Dropdown -->
+        <div class="relative inline-block text-left" *ngIf="walletConnected && !isUnsupportedNetwork">
+          <button
+            (click)="toggleDropdown()"
+            class="flex items-center font-syne text-sm md:text-base xl:text-lg leading-normal font-semibold text-white bg-yellow-2 border border-blue1 rounded-lg transition-all duration-500 ease-in-out py-1.5 sm:py-2 xl:py-2.5 px-3 sm:px-4 xl:px-7"
+            aria-label="Toggle profile dropdown"
+          >
+            <img
+              [src]="profile || 'assets/images/profile_photo.png'"
+              alt="Profile Picture"
+              class="w-7 h-7 rounded-full mr-2"
+            >
+            <span>{{ username || (walletAddress | firstSixLetters) }}</span>
+            <svg class="-mr-1 ml-2 h-5 w-5 inline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div
+            *ngIf="dropdownOpen"
+            class="absolute right-0 mt-2 w-full rounded-md shadow-lg text-white bg-black border border-blue1 ring-1 ring-black ring-opacity-5 z-50"
+            role="menu"
+            aria-orientation="vertical"
+            aria-labelledby="options-menu"
+          >
+            <div class="py-0" role="none">
+              <button
+                (click)="goToProfile()"
+                class="w-full block px-4 py-2 font-syne text-xs sm:text-sm font-medium text-white hover:text-white bg-blue2 hover:bg-yellow-2 rounded-t-md text-left"
+                role="menuitem"
+              >
+                View Profile
+              </button>
+              <button
+                (click)="goToReferral()"
+                class="w-full block px-4 py-2 font-syne text-xs sm:text-sm font-medium text-white hover:text-white bg-blue2 hover:bg-yellow-2 text-left"
+                role="menuitem"
+              >
+                Referral
+              </button>
+              <button
+                (click)="disconnectWallet()"
+                class="w-full block px-4 py-2 font-syne text-xs sm:text-sm font-medium text-white hover:text-white bg-blue2 hover:bg-yellow-2 rounded-b-md text-left"
+                role="menuitem"
+              >
+                Disconnect Wallet
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- How It Works Modal -->
+<div class="modal-backdrop" *ngIf="howItWorksModal" (click)="closeModal()">
+  <div class="modal-content relative" (click)="$event.stopPropagation()">
+    <button
+      class="absolute top-4 right-4 text-black hover:text-gray-200 text-4xl"
+      (click)="closeModal()"
+      aria-label="Close modal"
+    >
+      &times;
+    </button>
+    <h2 class="text-center mb-3 font-semibold">How It Works</h2>
+    <p class="margin">Pump prevents rugs by making sure that all created tokens are safe. Each coin on a pump is a fair-launch with no presale and no team allocation.</p>
+    <p class="margin">Step 1: Pick a coin that you like</p>
+    <p class="margin">Step 2: Buy the coin on the bonding curve</p>
+    <p class="margin">Step 3: Sell at any time to lock in your profits or losses</p>
+    <p class="margin">Step 4: When enough people buy on the bonding curve it reaches a market cap of $69k</p>
+    <p class="margin">Step 5: $12k of liquidity is then deposited into the Dex and burned</p>
+  </div>
+</div>
+
+<!-- Connect Wallet Modal -->
+<app-connect-wallet-modal />

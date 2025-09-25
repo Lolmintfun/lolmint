@@ -1,0 +1,32 @@
+ <div class="token-main py-2 sm:py-4 px-3 sm:px-4 md:px-7 lg:px-12 xl:px-15 z-50 relative">
+
+    <div class="token-header flex gap-2 sm:gap-6 md:gap-8 xl:gap-10 items-center justify-center">
+
+                <div class="flex flex-row items-center gap-2 md:gap-4 lg:gap-6 flex-wrap">
+                    <div class="buy background p-1.5 sm:p-2">
+                        <div class="flex items-center gap-1 lg:gap-2 box font-medium text-[10px] sm:text-xs md:text-sm lg:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">
+                            <img src="assets/images/profile_photo.png" alt="ellipse-2" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5 rounded-full">
+                            <span><span class="text-white/70 font-medium">{{tradeData[1]?.userId?.username}} </span><span class="green pr-1">Bought</span>
+                            <span class="text-white font-semibold">{{tradeData[1]?.native | decimalCut:6}} {{symbol}}</span></span>
+                            <span (click)="navigateToToken(tradeData[1]?.tokenAddress)">{{tradeData[1]?.tokenDetails?.tokenTicker}}</span>
+                            <img [src]="tradeData[1]?.tokenDetails?.tokenImage || 'assets/images/quokka.png'" alt="ellipse-3" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5 rounded-full">                            
+                            <!-- <img src="assets/images/quokka.png" alt="ellipse-3" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5 rounded-full"> -->
+                            <!-- <span class="text-[#E8C70080] w-[2px] h-full">|</span>
+                            <span>+$23K </span> -->
+                            <span class="text-[#E8C70080] w-[2px] h-full">|</span>
+                            <span class="text-white font-semibold"><span class="text-white/70 font-medium">Market Cap</span> {{tradeData[1]?.tokenDetails?.marketCap  | decimalCut:6}}</span>
+                        </div>
+                    </div>
+                    <span class="bg-[#E8C70080] w-[2px] h-7"></span>
+                    <div class="buy background p-1.5 sm:p-2">
+                        <div class="flex items-center gap-1 lg:gap-2 box font-medium text-[10px] sm:text-xs md:text-sm lg:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap font-dmsans">
+                            <img [src]="tradeData[0]?.userId?.profilePicture || 'assets/images/profile_photo.png'" alt="ellipse-6" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5 rounded-full">
+                            <span class="text-white font-semibold"><span class="text-white/70 font-medium">{{tradeData[0]?.userId?.username}} Created </span> {{tradeData[0]?.tokenTicker}}</span>
+                            <img [src]="tradeData[0]?.tokenImage || 'assets/images/tom.png'" alt="ellipse-7" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5 rounded-full">
+                        </div>
+                    </div>
+
+                </div>
+
+    </div>
+</div>

@@ -1,0 +1,83 @@
+<div class="token-main py-3 px-4 sm:px-7 md:px-9 lg:px-12 xl:px-15 z-50 relative">
+
+    <div class="token-header flex gap-2 sm:gap-6 md:gap-8 xl:gap-10 items-center whitespace-nowrap">
+        <div>
+            <a  class="flex items-center font-semibold text-xs sm:text-sm md:text-base xl:text-lg text-white group">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="13" viewBox="0 0 12 13" fill="none">
+                    <circle cx="6" cy="6.5" r="5.6" fill="#37B971" fill-opacity="0.3" stroke="#37B971" stroke-width="0.8"/>
+                </svg>
+                  <span class="inline-block ps-1.5 sm:ps-2.5 pe-1 sm:pe-1.5">Live</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="13" viewBox="0 0 14 13" fill="none">
+                    <path d="M13.5303 7.03033C13.8232 6.73744 13.8232 6.26256 13.5303 5.96967L8.75736 1.1967C8.46447 0.903806 7.98959 0.903806 7.6967 1.1967C7.40381 1.48959 7.40381 1.96447 7.6967 2.25736L11.9393 6.5L7.6967 10.7426C7.40381 11.0355 7.40381 11.5104 7.6967 11.8033C7.98959 12.0962 8.46447 12.0962 8.75736 11.8033L13.5303 7.03033ZM0 7.25H13V5.75H0V7.25Z" fill="white" class="transition-all duration-500 ease-in-out group-hover:fill-blue1"/>
+                  </svg>
+            </a>
+        </div>
+
+        <div class="marquee">
+            <div class="marquee-row relative">
+                <div class="flex flex-row items-center gap-2 sm:gap-4 lg:gap-6">
+                    <div class="cursor-pointer buy background"
+                    [ngClass]="{'shake': shakeIndexes[1]}">
+                        <div class="flex items-center gap-1 md:gap-2 box font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap font-dmsans">
+                            <img [src]="tradeData[1]?.userId?.profilePicture  || 'assets/images/profile_photo.png'" alt="ellipse-2" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5 rounded-full">
+                            <span><span class="green">Bought</span> {{tradeData[1]?.native | decimalCut:6}} {{symbol}} of</span>
+                            <span (click)="navigateToToken(tradeData[1]?.tokenAddress)">{{tradeData[1]?.tokenDetails?.tokenTicker}}</span>
+                            <img [src]="tradeData[1]?.tokenDetails?.tokenImage || 'assets/images/quokka.png'" alt="ellipse-3" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5 rounded-full">
+                        </div>
+                    </div>
+                    <span class="text-[#565656] w-[2px] h-full">|</span>
+                    <div class="cursor-pointer sell background"
+                    [ngClass]="{'shake': shakeIndexes[2]}">
+                        <div class="flex items-center gap-1 md:gap-2 box font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap font-dmsans">
+                            <img [src]="tradeData[2]?.userId?.profilePicture || 'assets/images/profile_photo.png'" alt="ellipse-4" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5 rounded-full">
+                            <span><span class="red">Sold</span> {{tradeData[2]?.native | decimalCut:6}} {{symbol}} of</span>
+                            <span (click)="navigateToToken(tradeData[2]?.tokenAddress)">{{tradeData[2]?.tokenDetails?.tokenTicker}}</span>
+                            <img [src]="tradeData[2]?.tokenDetails?.tokenImage || 'assets/images/redbull.png'" alt="ellipse-5" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5 rounded-full">
+                        </div>
+                    </div>
+                    <span class="text-[#565656] w-[2px] h-full">|</span>
+                    <div class="cursor-pointer create background"
+                    [ngClass]="{'shake': shakeIndexes[0]}">
+                        <div class="flex items-center gap-1 md:gap-2 box font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap font-dmsans">
+                            <img [src]="tradeData[0]?.userId?.profilePicture || 'assets/images/profile_photo.png'" alt="ellipse-6" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5 rounded-full">
+                            <span (click)="navigateToToken(tradeData[0]?.token)"><span class="yellow">Created</span> {{tradeData[0]?.tokenTicker}}</span>
+                            <!-- <span (click)="navigateToToken(tradeData[2]?.tokenAddress)">{{tradeData[1]?.tokenDetails?.tokenTicker}}</span> -->
+                            <img [src]="tradeData[0]?.tokenImage || 'assets/images/tom.png'" alt="ellipse-7" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5 rounded-full">
+                        </div>
+                    </div>
+                    <div class="cursor-pointer buy background"
+                    [ngClass]="{'shake': shakeIndexes[1]}">
+                        <div class="flex items-center gap-1 md:gap-2 box font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap font-dmsans">
+                            <img [src]="tradeData[1]?.userId?.profilePicture  || 'assets/images/profile_photo.png'" alt="ellipse-2" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5 rounded-full">
+                            <span><span class="green">Bought</span> {{tradeData[1]?.native | decimalCut:6}} {{symbol}} of</span>
+                            <span (click)="navigateToToken(tradeData[1]?.tokenAddress)">{{tradeData[1]?.tokenDetails?.tokenTicker}}</span>
+                            <img [src]="tradeData[1]?.tokenDetails?.tokenImage || 'assets/images/quokka.png'" alt="ellipse-3" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5 rounded-full">
+                        </div>
+                    </div>
+                    <span class="text-[#565656] w-[2px] h-full">|</span>
+                    <div class="cursor-pointer sell background"
+                    [ngClass]="{'shake': shakeIndexes[2]}">
+                        <div class="flex items-center gap-1 md:gap-2 box font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap font-dmsans">
+                            <img [src]="tradeData[2]?.userId?.profilePicture || 'assets/images/profile_photo.png'" alt="ellipse-4" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5 rounded-full">
+                            <span><span class="red">Sold</span> {{tradeData[2]?.native | decimalCut:6}} {{symbol}} of</span>
+                            <span (click)="navigateToToken(tradeData[2]?.tokenAddress)">{{tradeData[2]?.tokenDetails?.tokenTicker}}</span>
+                            <img [src]="tradeData[2]?.tokenDetails?.tokenImage || 'assets/images/redbull.png'" alt="ellipse-5" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5 rounded-full">
+                        </div>
+                    </div>
+                    <span class="text-[#565656] w-[2px] h-full">|</span>
+                    <div class="cursor-pointer create background"
+                    [ngClass]="{'shake': shakeIndexes[0]}">
+                        <div class="flex items-center gap-1 md:gap-2 box font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap font-dmsans">
+                            <img [src]="tradeData[0]?.userId?.profilePicture || 'assets/images/profile_photo.png'" alt="ellipse-6" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5 rounded-full">
+                            <span (click)="navigateToToken(tradeData[0]?.token)"><span class="yellow">Created</span> {{tradeData[0]?.tokenTicker}}</span>
+                            <!-- <span (click)="navigateToToken(tradeData[2]?.tokenAddress)">{{tradeData[1]?.tokenDetails?.tokenTicker}}</span> -->
+                            <img [src]="tradeData[0]?.tokenImage || 'assets/images/tom.png'" alt="ellipse-7" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5 rounded-full">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

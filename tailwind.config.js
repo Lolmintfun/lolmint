@@ -1,0 +1,132 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    "./src/**/*.{html,ts}",
+  ],
+  theme: {
+    extend: {
+      fontFamily: {
+        syne: ['"Syne"', 'sans-serif'],
+        michroma: ['"Michroma"', 'sans-serif'],
+        epilogue: ['"Epilogue"', 'sans-serif'],
+      },
+      colors: {
+        'blue1' : '#E8C700',
+        'blue2' : 'rgba(232, 199, 0, 0.20)',
+        'blue3' : 'rgba(232, 199, 0, 0.50)',
+        'blue4' : 'rgba(232, 199, 0, 0.70)',
+        'black-1' : '#191A1E',
+        'black-2' : 'rgba(48, 48, 48, 0.50)',
+        'black-3' : '#23273B',
+        'black-4' : '#3C3C4C',
+        'black-5' : 'rgba(48, 48, 48, 0.60)',
+        'black-5.1.1' : 'rgba(48, 48, 48, 0.70)',
+        'black-5.1' : 'rgba(48, 48, 48, 0.90)',
+        'black-5.2' : 'rgba(48, 48, 48, 0.30)',
+        'black-5.3' : 'rgba(255, 255, 255, 0.04)',
+        'black-6' : '#A4A4A4',
+        'gray-1' : '#D9D9D9',
+        "gray-2" : '#16171E',
+        'gray-3' : '#CDD7F7',
+        'gray-4' : '#E5E5EA',
+        'gray-5' : '#565656',
+        'gray-6' : 'rgba(86, 86, 86, 0.5)',
+        'gray-7' : '#8E8E93',
+        'gray-8' : '#DFDFDF',
+        'gray-9' : '#252424',
+        'gray-10' : '#2D2D2E',
+        'gray-11' : '#635F6C',
+        'gray-12' : '#303030',
+        'gray-13' : '#C4C4C4',
+         'red-1' : '#FF3845',
+         'red-2' : '#EB5757',
+         'green-1' : '#27AE60',
+         'yellow-1' : '#F5D255',
+         'yellow-2' : '#E5C601',
+         'green-1' : '#80FF00',
+         'seablue' : '#00FFFF'
+      },
+      padding: {
+        '15': '60px',
+        '17' : '17px',
+        '18': '18px',
+        '9.5' : '38px',
+        '12.1' : '50px',
+        '12.2' : '52px',
+        '12.5': '58px',
+        '14.5': '62px',
+      },
+      margin: {
+        '11.5' : '46px',
+      },
+      gap: {
+        '4.5': '18px',
+        '5.5': '23px',
+        '7.5': '30px',
+        '15': '60px',
+      },
+      width: {
+        '5.5' : '22px',
+        '50' : '50px',
+        '21.5' : '90px',
+        '24.5' : '100px',
+        '24.6' : '104px',
+        '180':'180px',
+        '460':'460px',
+      },
+      height: {
+        '6.5'  : '26px',
+        '50'   : '50px',
+        '53'   : '53px',
+        '16.5' : '71px',
+        '24.5' : '100px',
+      },
+      borderRadius: {
+        '5': '5px',
+        '10': '10px',
+        '20': '20px',
+      },
+      fontSize: {
+        'xxs-9': '9px',
+        'xxs-10': '10px',
+        'xxs-11': '11px',
+        'xxs-13': '13px',
+        'xxs-15': '15px',
+        '28' : '28px',
+        '34' : '34px'
+      },
+      lineHeight: {
+        'lh-55': '55px',
+      },
+      backgroundImage: {
+        'bg-curve': "url('assets/images/bg-curve.png')",
+        'bg-sell-your-coin': "url('assets/images/create-sell-your-meme-coin.png')",
+      },
+      backgroundColor: {
+        black: "#16171E",
+        gray: "#8E8E93",
+        'black-1' : 'rgba(48, 48, 48, 0.30)',
+        'black-2' : 'rgba(48, 48, 48, 0.50)',
+        'black-3' : 'rgba(196, 196, 196, 0.06)',
+        'black-4' : 'rgba(48, 48, 48, 0.9)',
+        'blue-1' : '#E8C700',
+        'blue-2' : 'rgba(232, 199, 0, 0.20)',
+      },
+      borderColor: {
+        main: "#191A1E",
+        'black-1' : '#565656',
+        'blue-1' : '#E8C700',
+        'gray-1' : '#3C3C4C',
+        'gray-2' : 'rgba(255, 255, 255, 0.20)',
+        'gray-3' : '#CDD7F7'
+      },
+      boxShadow: {
+        'custom-white': '2px 2px 0 0 #FFF',
+        'custom-yellow': '2px 2px 0 0 #E5C601',
+      },
+    },
+  },
+  plugins: [],
+};
+
+

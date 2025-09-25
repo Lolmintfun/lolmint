@@ -1,0 +1,41 @@
+<section class="token-main py-10 px-4 sm:px-7 md:px-9 lg:px-12 xl:px-15 relative">
+  <!-- Referral Link Section -->
+  <div class="mb-8 p-6 bg-[#16171e] text-white shadow-md rounded-lg sm:max-w-xl mx-auto">
+    <h3 class="text-lg sm:text-xl font-semibold mb-2">Your Referral Link</h3>
+    <div class="flex items-center justify-between bg-gray-100 p-3 rounded-md">
+      <span class="text-base break-all">{{ baseUrl + (referralLink || '') }}</span>
+      <button
+        class="ml-4 px-3 py-1 bg-[#E8C700] text-white rounded hover:bg-yellow-1 text-base"
+        (click)="copyReferralLink()"
+      >
+        Copy
+      </button>
+    </div>
+  </div>
+
+  <!-- Referral Table -->
+  <div class="mb-8 p-6 bg-[#16171e] text-white shadow-md rounded-lg sm:max-w-4xl mx-auto">
+    <h3 class="text-lg sm:text-xl font-semibold mb-3">Referred Users</h3>
+    <table class="w-full text-base text-left border-collapse">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="p-2 border-b border-gray-6 font-semibold">S.No</th>
+          <th class="p-2 border-b border-gray-6 font-semibold">Registered On</th>
+          <th class="p-2 border-b border-gray-6 font-semibold">Username</th>
+          <th class="p-2 border-b border-gray-6 font-semibold">Wallet Address</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of uniqueReferralUsers; let i = index">
+          <td class="p-2 border-b border-gray-6">{{ i + 1 }}</td>
+          <td class="p-2 border-b border-gray-6">{{ user.created_at | date: 'mediumDate' }}</td>
+          <td class="p-2 border-b border-gray-6">{{ user.username }}</td>
+          <td class="p-2 border-b border-gray-6 break-all">{{ user.walletAddress }}</td>
+        </tr>
+        <tr *ngIf="uniqueReferralUsers?.length === 0">
+          <td colspan="4" class="p-4 text-center font-bold text-white">No referrals yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

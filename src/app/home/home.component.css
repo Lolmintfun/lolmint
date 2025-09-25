@@ -1,0 +1,26 @@
+/* Box-shadow Start */
+.b-shadow::before {
+    left: 0;
+    top: 25px;
+}
+.b-shadow::after {
+    right: 0;
+    bottom: 0;
+}
+.create-coin::before {
+    left: 0;
+    transform: translatey(-50%);
+}
+.latest-news::after{
+    right: 0;
+    top: 0;
+}
+/* Box-shadow End */
+
+@media screen and (max-width: 640px) {
+    /* Box-shadow Start */
+    .b-shadow::before {
+        top: 0;
+    }
+    /* Box-shadow End */
+}

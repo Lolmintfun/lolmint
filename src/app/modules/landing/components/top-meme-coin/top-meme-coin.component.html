@@ -1,0 +1,39 @@
+<section class="pb-12 lg:pb-16 xl:pb-20">
+  <div class="container">
+      <div class="pb-7 md:pb-8 lg:pb-10 xl:pb-14">
+          <h2 class="text-xl md:text-2xl lg:text-3xl xl:text-34 !leading-none text-white font-semibold">Top Meme coin of the day</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 md:gap-x-6 gap-y-6 md:gap-y-7">
+          <div *ngFor="let coin of topMemeCoins, let i = index" (click)="navigateToToken(coin.token)" class="rounded-10 bg-black-5.2 py-3 md:py-3.5 px-3.5 md:px-4 hover:cursor-pointer transition-all duration-500 ease-in-out hover:scale-110">
+              <div class="flex items-center gap-3 md:gap-3.5">
+                  <img [src]="coin.tokenImage" alt="meme-coin1" class="img-fluid w-10 lg:w-11 xl:w-50 h-10 lg:h-11 xl:h-50">
+                  <div class="flex flex-col gap-0.5">
+                      <p class="text-xs text-white line-clamp-1">{{ coin.tokenName }} [ticker: {{ coin.tokenTicker }}]</p>
+                      <p class="text-xxs-10 text-black-6 line-clamp-1">{{ coin.description }}</p>
+                  </div>
+                  <p class="text-sm lg:text-base xl:text-lg text-white font-bold !leading-none">#{{ i + 1 }}</p>
+              </div>
+          </div>
+
+      </div>
+  </div>
+</section>
+<section class="pb-12 lg:pb-16 xl:pb-20 relative create-coin">
+  <div class="container">
+      <div class="bg-gray-2 py-8 sm:py-10 md:py-12 lg:py-16 xl:py-24 px-8 sm:px-10 md:px-12 xl:px-14.5 rounded-20 relative z-10 after:content-[''] after:bg-bg-curve after:absolute after:bg-no-repeat after:bg-bottom after:bottom-0 after:left-0 after:w-full after:h-full after:-z-10 after:opacity-10 md:before:content-[''] md:before:bg-bg-sell-your-coin md:before:absolute md:before:bg-no-repeat md:before:bg-right md:before:bottom-0 md:before:right-0 md:before:w-full md:before:h-full overflow-hidden md:before:-z-10">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 lg:gap-16 xl:gap-20">
+              <div class="col-span-12 md:col-span-6 lg:col-span-8 text-center md:text-start">
+                  <div class="flex flex-col gap-5.5 pb-4 sm:pb-5 lg:pb-6 xl:pb-8">
+                      <h2 class="font-michroma font-normal text-white text-xl sm:text-2xl lg:text-3xl xl:text-5xl xl:!leading-lh-55">
+                          Create, & sell your own meme coin
+                      </h2>
+                  </div>
+                  <button (click)="navigateToCreateCoin()" class="font-syne text-base lg:text-lg xl:text-xl font-semibold text-white bg-blue1 hover:bg-blue2 border border-transparent hover:border-blue1 hover:shadow-lg hover:shadow-blue1/50 rounded-lg !leading-none px-4 xl:px-5 py-3 xl:py-4 transition-all duration-500 ease-in-out">
+                      Start a New Coin
+                  </button>
+              </div>
+              <!-- <div class="col-span-4"></div> -->
+          </div>
+      </div>
+  </div>
+</section>

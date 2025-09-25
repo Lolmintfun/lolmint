@@ -1,0 +1,46 @@
+ .token-main {
+    background: linear-gradient(90deg, rgba(13, 16, 37, 0.20) 0%, rgba(78, 31, 163, 0.30) 45%, rgba(16, 17, 41, 0.20) 100%);
+}
+.marquee {
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+}
+.marquee:hover > .marquee-row {
+  animation-play-state: paused;
+}
+.marquee-row {
+  display: flex;
+   flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  flex-shrink: 0;
+  animation: marquee;
+  animation-duration: 40000ms;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.marquee-item {
+  width: auto;
+  overflow: hidden;
+}
+.marquee__separator {
+  height: 100%;
+  border: 1px solid #565656;
+}
+
+/* @media (prefers-reduced-motion: reduce) {
+  .marquee-row {
+    animation: none;
+    -webkit-animation: none;
+  }
+} */
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}

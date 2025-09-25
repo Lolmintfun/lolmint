@@ -1,0 +1,122 @@
+<div class="flex flex-col md:flex-row">
+    <div class="flex justify-start">
+        <a class="inline-flex gap-2.5 md:gap-3 mb-4 cursor-pointer md:mb-5 text-gray-8 items-center group" (click)="goBack()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none" class="text-gray-9 group-hover:text-blue1">
+              <path d="M20 2C10.0589 2 2 10.0589 2 20C2 29.9411 10.0589 38 20 38C29.9411 38 38 29.9411 38 20C38 10.0589 29.9411 2 20 2Z" fill="currentColor"/>
+              <path d="M12.8041 19.8037C12.4693 20.1384 12.4693 20.6811 12.8041 21.0159L18.2589 26.4707C18.5936 26.8054 19.1363 26.8054 19.4711 26.4707C19.8058 26.136 19.8058 25.5933 19.4711 25.2585L14.6223 20.4098L19.4711 15.5611C19.8058 15.2263 19.8058 14.6836 19.4711 14.3489C19.1363 14.0141 18.5936 14.0141 18.2589 14.3489L12.8041 19.8037ZM29.4102 19.5526L13.4102 19.5526V21.2669L29.4102 21.2669V19.5526Z" fill="white"/>
+              </svg>
+          <span class="text-gray-8 text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl leading-10 tracking-tighter group-hover:text-white">Back</span>
+        </a>
+    </div>
+
+    <div *ngIf="listedOnDex"  class="flex justify-start md:justify-center w-full">
+        <div class="inline-flex gap-2.5 md:gap-3 mb-4 md:mb-5 text-gray-8 items-center">
+            <p class="bg-blue1 text-white text-sm sm:text-base md:text-md lg:text-lg xl:text-xl leading-normal font-medium p-4 rounded-10">Pancake swap Dex pool seeded! view the coin on Pancake Dex <a (click)="openPancakeSwap()" class="text-black text-sm sm:text-base md:text-md lg:text-lg xl:text-xl leading-normal font-medium hover:underline cursor-pointer"> here</a></p>
+        </div>
+    </div>
+</div>
+
+<div class="bg-gray-2 rounded-xl sm:rounded-2xl p-4 mb-6">
+        <!-- <div  class="">
+            <img [src]="imageUrl" alt="" class="img-fluid w-16 md:w-20 lg:w-24.5 h-16 md:h-20 lg:h-24.5">
+        </div> -->
+        <div class="flex items-start md:items-center gap-5 xl:gap-6 flex-col md:flex-row">
+            @if(isLoading){
+            <div  class="loader w-16 h-16 md:w-20 md:h-20 lg:w-24.5 lg:h-24.5 flex items-center justify-center">
+              <div class="spinner"></div>
+            </div>
+             }
+            <!-- Image -->
+             @if(imageUrl || coinDetails.tokenImage){
+            <img
+              [src]="imageUrl || coinDetails.tokenImage"
+              alt=""
+              class="img-fluid w-16 md:w-20 lg:w-24.5 h-16 md:h-20 lg:h-24.5"
+              (load)="onImageLoad()"
+              onerror="this.src='assets/images/skateboard.gif';"
+            />
+             }
+        <div class="flex items-start gap-5 xl:gap-6 flex-wrap lg:flex-nowrap w-calc124">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 xl:gap-7.5 w-full">
+                <div class="flex flex-col gap-3">
+                    <div class="flex flex-col gap-1.5">
+                        <p class="text-xxs-9 font-normal !leading-none text-black-6">Coin name</p>
+                        <p class="text-sm lg:text-base font-medium lg:!leading-none text-white ">{{tokenData.name || coinDetails.tokenName ||'-' }}</p>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <p class="text-xxs-9 font-normal !leading-none text-black-6">Ticker</p>
+                        <p class="text-sm lg:text-base font-medium lg:!leading-none text-white">{{tokenData.ticker || coinDetails.tokenTicker ||  '-' }}</p>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-3">
+                    <div class="flex flex-col gap-1.5">
+                        <p class="text-xxs-9 font-normal !leading-none text-black-6">Price</p>
+                            <p class="text-sm lg:text-base font-medium lg:!leading-none text-green-1">
+                            {{ (tokenData.currentPrice || coinDetails.currentPrice) ? (tokenData.currentPrice || coinDetails.currentPrice | decimalCut:10) : '-' }} BNB
+                            </p>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <p class="text-xxs-9 font-normal !leading-none text-black-6">Time</p>
+                        <p class="text-sm lg:text-base font-medium lg:!leading-none text-white">  {{ tokenData.timestamp || coinDetails.timestamp || '-' }}</p>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-3">
+                    @if(coinDetails.marketCap ){
+                    <div class="flex flex-col gap-1.5">
+                        <p class="text-xxs-9 font-normal !leading-none text-black-6">Market cap</p>
+                        <p class="text-sm lg:text-base font-medium lg:!leading-none text-white">${{coinDetails.marketCap | numberSuffix }}</p>
+                    </div>
+                   }
+                    <div class="flex flex-col gap-1.5">
+                        <p class="text-xxs-9 font-normal !leading-none text-black-6">Created By</p>
+                        <p (click)="navigateToProfile(userInfo?.walletAddress || userInfoData.walletAddress)" class="text-sm lg:text-base font-medium lg:!leading-none text-white hover:underline cursor-pointer">{{ userInfo?.username || userInfoData.username || '-'}}</p>
+                    </div>
+
+                </div>
+                <div class="flex flex-col gap-3">
+                    <div class="token-social-share flex gap-3.5">
+                        @if(tokenData.telegram || coinDetails.tokenTelegram){
+                        <a  href="{{tokenData.telegram || coinDetails.tokenTelegram}}"  class="transition-all duration-500 ease-in-out" target="_blank">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" class="w-6 sm:w-7 lg:w-8 h-6 sm:h-7 lg:h-8">
+                                <rect x="0.3398" y="0.3398" width="31.3204" height="31.3204" rx="15.6602" fill="#E8C700" fill-opacity="0.5"/>
+                                <rect x="0.3398" y="0.3398" width="31.3204" height="31.3204" rx="15.6602" stroke="#E8C700" stroke-width="0.679601"/>
+                                <path d="M13.2169 18.1019L12.9459 21.9133C13.3336 21.9133 13.5015 21.7468 13.7028 21.5468L15.5205 19.8097L19.2869 22.5679C19.9776 22.9529 20.4643 22.7502 20.6506 21.9324L23.1229 10.348L23.1236 10.3473C23.3427 9.32616 22.7543 8.92686 22.0813 9.17736L7.54956 14.7409C6.5578 15.1259 6.57281 15.6788 7.38096 15.9293L11.0961 17.0849L19.7258 11.6851C20.1319 11.4162 20.5012 11.565 20.1974 11.8339L13.2169 18.1019Z" fill="white"/>
+                            </svg>
+                        </a>
+                    }
+                        @if(tokenData.twitter || coinDetails.tokenTwitter){
+                        <a  href="{{tokenData.twitter || coinDetails.tokenTwitter}}" class="transition-all duration-500 ease-in-out" target="_blank">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" class="w-6 sm:w-7 lg:w-8 h-6 sm:h-7 lg:h-8">
+                                <path d="M0.3398 16C0.3398 7.35111 7.35111 0.3398 16 0.3398C24.6489 0.3398 31.6602 7.35111 31.6602 16C31.6602 24.6489 24.6489 31.6602 16 31.6602C7.35111 31.6602 0.3398 24.6489 0.3398 16Z" fill="#E8C700" fill-opacity="0.5"/>
+                                <path d="M0.3398 16C0.3398 7.35111 7.35111 0.3398 16 0.3398C24.6489 0.3398 31.6602 7.35111 31.6602 16C31.6602 24.6489 24.6489 31.6602 16 31.6602C7.35111 31.6602 0.3398 24.6489 0.3398 16Z" stroke="#E8C700" stroke-width="0.679601"/>
+                                <path d="M17.4951 14.6773L23.5933 7.74634H22.1482L16.8531 13.7644L12.6239 7.74634H7.74609L14.1414 16.8467L7.74609 24.1149H9.19126L14.783 17.7596L19.2493 24.1149H24.1272L17.4951 14.6773ZM15.5157 16.9269L14.8677 16.0207L9.71197 8.81003H11.9317L16.0924 14.6293L16.7404 15.5355L22.1489 23.0996H19.9292L15.5157 16.9269Z" fill="white"/>
+                            </svg>
+                        </a>
+                    }
+                        <!-- <a href="" class="transition-all duration-500 ease-in-out">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" class="w-6 sm:w-7 lg:w-8 h-6 sm:h-7 lg:h-8">
+                            <path d="M0.3398 16C0.3398 7.35111 7.35111 0.3398 16 0.3398C24.6489 0.3398 31.6602 7.35111 31.6602 16C31.6602 24.6489 24.6489 31.6602 16 31.6602C7.35111 31.6602 0.3398 24.6489 0.3398 16Z" fill="#4E1FA3" fill-opacity="0.5"/>
+                            <path d="M0.3398 16C0.3398 7.35111 7.35111 0.3398 16 0.3398C24.6489 0.3398 31.6602 7.35111 31.6602 16C31.6602 24.6489 24.6489 31.6602 16 31.6602C7.35111 31.6602 0.3398 24.6489 0.3398 16Z" stroke="#4E1FA3" stroke-width="0.679601"/>
+                            <path d="M23.9276 15.9304C23.9276 20.3459 20.3481 23.9254 15.9326 23.9254M23.9276 15.9304C23.9276 11.5148 20.3481 7.9353 15.9326 7.9353M23.9276 15.9304C23.9276 14.6057 20.3481 13.5318 15.9326 13.5318C11.517 13.5318 7.9375 14.6057 7.9375 15.9304M23.9276 15.9304C23.9276 17.255 20.3481 18.3289 15.9326 18.3289C11.517 18.3289 7.9375 17.255 7.9375 15.9304M15.9326 23.9254C11.517 23.9254 7.9375 20.3459 7.9375 15.9304M15.9326 23.9254C17.6988 23.9254 19.1306 20.3459 19.1306 15.9304C19.1306 11.5148 17.6988 7.9353 15.9326 7.9353M15.9326 23.9254C14.1663 23.9254 12.7345 20.3459 12.7345 15.9304C12.7345 11.5148 14.1663 7.9353 15.9326 7.9353M7.9375 15.9304C7.9375 11.5148 11.517 7.9353 15.9326 7.9353" stroke="white" stroke-width="0.940594"/>
+                        </svg>
+                        </a>  -->
+                    </div>
+                    <div class="flex flex-col gap-3 ">
+                        <p class="text-xxs-9 font-normal !leading-none text-black-6">Token Address</p>
+                        <a  class="flex items-center group">
+                            <img src="assets/images/dca-token.svg" alt="token-id" class="img-fluid">
+                            <span class="text-sm lg:text-base font-medium lg:!leading-none text-white ps-1.5 inline-flex gap-1 cursor-pointer">
+                               <span  title="view Explore"  (click)="viewExplore()"> {{token | truncatePipe}}</span>
+                                <svg (click)="copyToClipboard(token)"  xmlns="http://www.w3.org/2000/svg" width="14" height="15" viewBox="0 0 14 15" fill="none">
+                                    <path d="M5.25 9.25C5.25 7.6001 5.25 6.77515 5.76256 6.26256C6.27515 5.75 7.1001 5.75 8.75 5.75H9.33333C10.9832 5.75 11.8082 5.75 12.3208 6.26256C12.8333 6.77515 12.8333 7.6001 12.8333 9.25V9.83333C12.8333 11.4832 12.8333 12.3082 12.3208 12.8208C11.8082 13.3333 10.9832 13.3333 9.33333 13.3333H8.75C7.1001 13.3333 6.27515 13.3333 5.76256 12.8208C5.25 12.3082 5.25 11.4832 5.25 9.83333V9.25Z" stroke="#A4A4A4" stroke-linecap="round" stroke-linejoin="round" class="transition-all duration-500 ease-in-out group-hover:stroke-blue1"/>
+                                    <path d="M9.91791 5.74996C9.91651 4.02499 9.89043 3.1315 9.3883 2.51971C9.29135 2.40156 9.18303 2.29323 9.0649 2.19627C8.4195 1.66663 7.46068 1.66663 5.54297 1.66663C3.62527 1.66663 2.66642 1.66663 2.02105 2.19627C1.9029 2.29323 1.79457 2.40156 1.69761 2.51971C1.16797 3.16508 1.16797 4.12393 1.16797 6.04163C1.16797 7.95933 1.16797 8.91816 1.69761 9.56356C1.79457 9.68168 1.9029 9.79001 2.02105 9.88696C2.63284 10.3891 3.52633 10.4152 5.2513 10.4166" stroke="#A4A4A4" stroke-linecap="round" stroke-linejoin="round" class="transition-all duration-500 ease-in-out group-hover:stroke-blue1"/>
+                                </svg>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,11 @@
+.details-main::before {
+    right: -80px;
+    top: 30%;
+    transform: translate(0, -50%);
+    opacity: 0.3;
+}
+.details-main::after {
+    left: 0px;
+    top: 60%;
+    transform: translate(-80px, -50%);
+} 

@@ -1,0 +1,280 @@
+<div class="token-main py-3 px-4 sm:px-7 md:px-9 lg:px-12 xl:px-15 z-50 relative">
+
+    <div class="token-header flex gap-2 sm:gap-6 md:gap-8 xl:gap-10 items-center justify-between whitespace-nowrap">
+        <div>
+            <a  class="flex items-center font-semibold text-xs sm:text-sm md:text-base xl:text-lg text-white group">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="13" viewBox="0 0 12 13" fill="none">
+                    <circle cx="6" cy="6.5" r="5.6" fill="#E8C700" fill-opacity="0.3" stroke="#E8C700" stroke-width="0.8"/>
+                  </svg>
+                  <span class="inline-block ps-1.5 sm:ps-2.5 pe-1 sm:pe-1.5">Live</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="13" viewBox="0 0 14 13" fill="none">
+                    <path d="M13.5303 7.03033C13.8232 6.73744 13.8232 6.26256 13.5303 5.96967L8.75736 1.1967C8.46447 0.903806 7.98959 0.903806 7.6967 1.1967C7.40381 1.48959 7.40381 1.96447 7.6967 2.25736L11.9393 6.5L7.6967 10.7426C7.40381 11.0355 7.40381 11.5104 7.6967 11.8033C7.98959 12.0962 8.46447 12.0962 8.75736 11.8033L13.5303 7.03033ZM0 7.25H13V5.75H0V7.25Z" fill="white" class="transition-all duration-500 ease-in-out group-hover:fill-blue1"/>
+                  </svg>
+            </a>
+        </div>
+
+        <div class="flex flex-row items-center">
+            <div class="cursor-pointer px-1 mx-1 sm:px-1 md:px-2 xl:px-3 rounded-10 buy background"
+            [ngClass]="{'shake': shakeIndexes[1]}">
+                <div class="flex items-center gap-1 md:gap-1 m-2 p-1 box">
+                    <img [src]="tradeData[1]?.userId?.profilePicture  || 'assets/images/profile_photo.png'" alt="ellipse-2" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                    <span (click)="navigateToProfile(tradeData[1]?.userId?.walletAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[1]?.userId?.username}}</span>
+                     <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Bought {{tradeData[1]?.native | decimalCut:6}} ETH of</span>
+                     <span (click)="navigateToToken(tradeData[1]?.tokenAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[1]?.tokenDetails?.tokenTicker}}</span>
+                    <img [src]="tradeData[1]?.tokenDetails?.tokenImage || 'assets/images/quokka.png'" alt="ellipse-3" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                </div>
+            </div>
+            
+            <div class="cursor-pointer px-1 mx-1 sm:px-1 md:px-2 xl:px-3 rounded-10 sell background"
+            [ngClass]="{'shake': shakeIndexes[2]}">
+                <div class="flex items-center gap-1 md:gap-1 m-2 p-1 box">
+                    <img [src]="tradeData[2]?.userId?.profilePicture || 'assets/images/profile_photo.png'" alt="ellipse-4" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                    <span (click)="navigateToProfile(tradeData[2]?.userId?.walletAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[2]?.userId?.username}}</span>
+                     <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Sold {{tradeData[2]?.native | decimalCut:6}} ETH of</span>
+                     <span (click)="navigateToToken(tradeData[2]?.tokenAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[1]?.tokenDetails?.tokenTicker}}</span>
+                    <img [src]="tradeData[2]?.tokenDetails?.tokenImage || 'assets/images/redbull.png'" alt="ellipse-5" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                </div>
+            </div>
+
+            <div class="cursor-pointer px-1 mx-1 sm:px-1 md:px-2 xl:px-3 rounded-10 create background"
+            [ngClass]="{'shake': shakeIndexes[0]}">
+                <div class="flex items-center gap-1 md:gap-1 m-2 p-1 box">
+                    <img [src]="tradeData[0]?.userId?.profilePicture || 'assets/images/profile_photo.png'" alt="ellipse-6" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                    <span (click)="navigateToProfile(tradeData[0]?.userId?.walletAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[0]?.userId?.username}}</span>
+                     <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Created</span>
+                     <span (click)="navigateToToken(tradeData[0]?.token)"class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[0]?.tokenTicker}}</span>
+                    <img [src]="tradeData[0]?.tokenImage || 'assets/images/tom.png'" alt="ellipse-7" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                </div>
+            </div>
+
+        </div>
+
+        <!-- <div class="marquee">
+            <div class="marquee-row relative">
+                <div class="marquee-item cursor-pointer px-3 sm:px-4 md:px-5 xl:px-6">
+                    <div class="flex items-center gap-2 md:gap-2.5">
+                        <img src="{{tradeData[1]?.userId?.profilePicture}}" alt="ellipse-2" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                        <span (click)="navigateToProfile(tradeData[1]?.userId?.walletAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[1]?.userId?.username}}</span>
+                         <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Bought {{tradeData[1]?.native | decimalCut:6}} ETH of</span>
+                         <span (click)="navigateToToken(tradeData[1]?.tokenAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[1]?.tokenDetails?.tokenTicker}}</span>
+                        <img src="{{tradeData[1]?.tokenDetails?.tokenImage}}" alt="ellipse-3" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                    </div>
+                </div>
+                <span class="marquee__separator"></span>
+                <div class="marquee-item cursor-pointer px-3 sm:px-4 md:px-5 xl:px-6">
+                    <div class="flex items-center gap-2 md:gap-2.5">
+                        <img src="{{tradeData[2]?.userId?.profilePicture}}" alt="ellipse-4" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                        <span (click)="navigateToProfile(tradeData[2]?.userId?.walletAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[2]?.userId?.username}}</span>
+                         <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Sold {{tradeData[2]?.native | decimalCut:6}} ETH of</span>
+                         <span (click)="navigateToToken(tradeData[2]?.tokenAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[1]?.tokenDetails?.tokenTicker}}</span>
+                        <img src="{{tradeData[2]?.tokenDetails?.tokenImage}}" alt="ellipse-5" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                    </div>
+                </div>
+                <span class="marquee__separator"></span>
+                <div class="marquee-item cursor-pointer px-3 sm:px-4 md:px-5 xl:px-6">
+                    <div class="flex items-center gap-2 md:gap-2.5">
+                        <img src="{{tradeData[0]?.userId?.profilePicture}}" alt="ellipse-6" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                        <span (click)="navigateToProfile(tradeData[0]?.userId?.walletAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[0]?.userId?.username}}</span>
+                         <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Created</span>
+                         <span (click)="navigateToToken(tradeData[0]?.token)"class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[0]?.tokenTicker}}</span>
+                        <img src="{{tradeData[0]?.tokenImage}}" alt="ellipse-7" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                    </div>
+                </div>
+                <span class="marquee__separator"></span>
+
+                <div class="marquee-item cursor-pointer px-3 sm:px-4 md:px-5 xl:px-6">
+                    <div class="flex items-center gap-2 md:gap-2.5">
+                        <img src="{{tradeData[1]?.userId?.profilePicture}}" alt="ellipse-2" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                        <span (click)="navigateToProfile(tradeData[1]?.userId?.walletAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[1]?.userId?.username}}</span>
+                         <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Bought {{tradeData[1]?.native | decimalCut:6}} ETH of</span>
+                         <span (click)="navigateToToken(tradeData[1]?.tokenAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[1]?.tokenDetails?.tokenTicker}}</span>
+                        <img src="{{tradeData[1]?.tokenDetails?.tokenImage}}" alt="ellipse-3" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                    </div>
+                </div>
+                <span class="marquee__separator"></span>
+                <div class="marquee-item cursor-pointer px-3 sm:px-4 md:px-5 xl:px-6">
+                    <div class="flex items-center gap-2 md:gap-2.5">
+                        <img src="{{tradeData[2]?.userId?.profilePicture}}" alt="ellipse-4" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                        <span (click)="navigateToProfile(tradeData[2]?.userId?.walletAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[2]?.userId?.username}}</span>
+                         <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Sold {{tradeData[2]?.native | decimalCut:6}} ETH of</span>
+                         <span (click)="navigateToToken(tradeData[2]?.tokenAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[1]?.tokenDetails?.tokenTicker}}</span>
+                        <img src="{{tradeData[2]?.tokenDetails?.tokenImage}}" alt="ellipse-5" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                    </div>
+                </div>
+                <span class="marquee__separator"></span>
+                <div class="marquee-item cursor-pointer px-3 sm:px-4 md:px-5 xl:px-6">
+                    <div class="flex items-center gap-2 md:gap-2.5">
+                        <img src="{{tradeData[0]?.userId?.profilePicture}}" alt="ellipse-6" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                        <span (click)="navigateToProfile(tradeData[0]?.userId?.walletAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[0]?.userId?.username}}</span>
+                         <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Created</span>
+                         <span (click)="navigateToToken(tradeData[0]?.token)"class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[0]?.tokenTicker}}</span>
+                        <img src="{{tradeData[0]?.tokenImage}}" alt="ellipse-7" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                    </div>
+                </div>
+                <span class="marquee__separator"></span>
+
+
+                <div class="marquee-item cursor-pointer px-3 sm:px-4 md:px-5 xl:px-6">
+                    <div class="flex items-center gap-2 md:gap-2.5">
+                        <img src="{{tradeData[1]?.userId?.profilePicture}}" alt="ellipse-2" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                        <span (click)="navigateToProfile(tradeData[1]?.userId?.walletAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[1]?.userId?.username}}</span>
+                         <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Bought {{tradeData[1]?.native | decimalCut:6}} ETH of</span>
+                         <span (click)="navigateToToken(tradeData[1]?.tokenAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[1]?.tokenDetails?.tokenTicker}}</span>
+                        <img src="{{tradeData[1]?.tokenDetails?.tokenImage}}" alt="ellipse-3" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                    </div>
+                </div>
+                <span class="marquee__separator"></span>
+                <div class="marquee-item cursor-pointer px-3 sm:px-4 md:px-5 xl:px-6">
+                    <div class="flex items-center gap-2 md:gap-2.5">
+                        <img src="{{tradeData[2]?.userId?.profilePicture}}" alt="ellipse-4" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                        <span (click)="navigateToProfile(tradeData[2]?.userId?.walletAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[2]?.userId?.username}}</span>
+                         <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Sold {{tradeData[2]?.native | decimalCut:6}} ETH of</span>
+                         <span (click)="navigateToToken(tradeData[2]?.tokenAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[1]?.tokenDetails?.tokenTicker}}</span>
+                        <img src="{{tradeData[2]?.tokenDetails?.tokenImage}}" alt="ellipse-5" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                    </div>
+                </div>
+                <span class="marquee__separator"></span>
+                <div class="marquee-item cursor-pointer px-3 sm:px-4 md:px-5 xl:px-6">
+                    <div class="flex items-center gap-2 md:gap-2.5">
+                        <img src="{{tradeData[0]?.userId?.profilePicture}}" alt="ellipse-6" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                        <span (click)="navigateToProfile(tradeData[0]?.userId?.walletAddress)" class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[0]?.userId?.username}}</span>
+                         <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Created</span>
+                         <span (click)="navigateToToken(tradeData[0]?.token)"class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white hover:underline whitespace-nowrap">{{tradeData[0]?.tokenTicker}}</span>
+                        <img src="{{tradeData[0]?.tokenImage}}" alt="ellipse-7" class="img-fluid block w-4 sm:w-5 md:w-5.5 h-4 sm:h-5 md:h-5.5">
+                    </div>
+                </div>
+                <span class="marquee__separator"></span>
+
+            </div>
+        </div> -->
+
+          <div class="social-share flex gap-2 sm:gap-4">
+            <a href= {{telegram}} target="_blank" class="transition-all duration-500 ease-in-out hover:bg-blue1 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 49" fill="none" class="w-6 sm:w-8 md:w-10 lg:w-11 xl:w-50 h-6 sm:h-8 md:h-10 lg:h-11 xl:h-50">
+                    <path d="M0.5 24.5C0.5 11.2452 11.2452 0.5 24.5 0.5H25.5C38.7548 0.5 49.5 11.2452 49.5 24.5C49.5 37.7548 38.7548 48.5 25.5 48.5H24.5C11.2452 48.5 0.5 37.7548 0.5 24.5Z" fill="#E8C700" fill-opacity="0.5"/>
+                    <path d="M0.5 24.5C0.5 11.2452 11.2452 0.5 24.5 0.5H25.5C38.7548 0.5 49.5 11.2452 49.5 24.5C49.5 37.7548 38.7548 48.5 25.5 48.5H24.5C11.2452 48.5 0.5 37.7548 0.5 24.5Z" stroke="#E8C700"/>
+                    <path d="M20.4174 27.6813L20.0204 33.2653C20.5884 33.2653 20.8344 33.0213 21.1294 32.7283L23.7925 30.1833L29.3106 34.2243C30.3226 34.7883 31.0357 34.4913 31.3087 33.2933L34.9308 16.3214L34.9318 16.3204C35.2528 14.8244 34.3907 14.2394 33.4047 14.6064L12.1142 22.7574C10.6612 23.3214 10.6832 24.1314 11.8672 24.4984L17.3103 26.1913L29.9536 18.2804C30.5486 17.8864 31.0897 18.1044 30.6446 18.4984L20.4174 27.6813Z" fill="white"/>
+                  </svg>
+            </a>
+            <a href={{twitter}} target="_blank" class="transition-all duration-500 ease-in-out hover:bg-blue1 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 49" fill="none" class="w-6 sm:w-8 md:w-10 lg:w-11 xl:w-50 h-6 sm:h-8 md:h-10 lg:h-11 xl:h-50">
+                    <path d="M0.5 24.5C0.5 11.2452 11.2452 0.5 24.5 0.5H25.5C38.7548 0.5 49.5 11.2452 49.5 24.5C49.5 37.7548 38.7548 48.5 25.5 48.5H24.5C11.2452 48.5 0.5 37.7548 0.5 24.5Z" fill="#E8C700" fill-opacity="0.5"/>
+                    <path d="M0.5 24.5C0.5 11.2452 11.2452 0.5 24.5 0.5H25.5C38.7548 0.5 49.5 11.2452 49.5 24.5C49.5 37.7548 38.7548 48.5 25.5 48.5H24.5C11.2452 48.5 0.5 37.7548 0.5 24.5Z" stroke="#E8C700"/>
+                    <path d="M26.6881 22.7389L35.2504 13H33.2214L25.7868 21.4562L19.8488 13H13L21.9794 25.7872L13 36H15.0291L22.8802 27.07L29.1512 36H36L26.6881 22.7389ZM23.909 25.8999L22.9992 24.6266L15.7602 14.4946H18.8768L24.7187 22.6714L25.6285 23.9448L33.2224 34.5733H30.1058L23.909 25.8999Z" fill="white"/>
+                  </svg>
+            </a>
+            <!-- TikTok Icon -->
+            <a href={{tiktok}} target="_blank" class="transition-all duration-500 ease-in-out hover:bg-blue1 rounded-full">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 49" fill="none" class="w-6 sm:w-8 md:w-10 lg:w-11 xl:w-50 h-6 sm:h-8 md:h-10 lg:h-11 xl:h-50">
+                <path d="M0.5 24.5C0.5 11.2452 11.2452 0.5 24.5 0.5H25.5C38.7548 0.5 49.5 11.2452 49.5 24.5C49.5 37.7548 38.7548 48.5 25.5 48.5H24.5C11.2452 48.5 0.5 37.7548 0.5 24.5Z" fill="#E8C700" fill-opacity="0.5"/>
+                <path d="M0.5 24.5C0.5 11.2452 11.2452 0.5 24.5 0.5H25.5C38.7548 0.5 49.5 11.2452 49.5 24.5C49.5 37.7548 38.7548 48.5 25.5 48.5H24.5C11.2452 48.5 0.5 37.7548 0.5 24.5Z" stroke="#E8C700"/>
+                <path d="M32 20.5C29.5 20.5 27.5 18.5 27.5 16H24V31C24 32.1046 23.1046 33 22 33C20.8954 33 20 32.1046 20 31C20 29.8954 20.8954 29 22 29V25.5C18.9624 25.5 16.5 27.9624 16.5 31C16.5 34.0376 18.9624 36.5 22 36.5C25.0376 36.5 27.5 34.0376 27.5 31V21.1C28.5252 21.735 29.7326 22.1 31 22.1V20.5H32Z" fill="white"/>
+            </svg>
+            </a>
+          </div>
+    </div>
+</div>
+
+    <!-- <div class="token-main py-3 px-4 sm:px-7 md:px-9 lg:px-12 xl:px-15 z-50 relative">
+
+        <div class="token-header flex gap-2 sm:gap-6 md:gap-8 xl:gap-10 items-center justify-between whitespace-nowrap">
+            <div>
+                <a href="#" class="flex items-center font-semibold text-xs sm:text-sm md:text-base xl:text-lg text-white group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="13" viewBox="0 0 12 13" fill="none">
+                        <circle cx="6" cy="6.5" r="5.6" fill="#4E1FA3" fill-opacity="0.3" stroke="#4E1FA3" stroke-width="0.8"/>
+                      </svg>
+                      <span class="inline-block ps-1.5 sm:ps-2.5 pe-1 sm:pe-1.5">Live</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="13" viewBox="0 0 14 13" fill="none">
+                        <path d="M13.5303 7.03033C13.8232 6.73744 13.8232 6.26256 13.5303 5.96967L8.75736 1.1967C8.46447 0.903806 7.98959 0.903806 7.6967 1.1967C7.40381 1.48959 7.40381 1.96447 7.6967 2.25736L11.9393 6.5L7.6967 10.7426C7.40381 11.0355 7.40381 11.5104 7.6967 11.8033C7.98959 12.0962 8.46447 12.0962 8.75736 11.8033L13.5303 7.03033ZM0 7.25H13V5.75H0V7.25Z" fill="white" class="transition-all duration-500 ease-in-out group-hover:fill-blue1"/>
+                      </svg>
+                </a>
+            </div>
+
+            <div class="marquee">
+                <div class="marquee-row relative">
+                    <div class="marquee-item cursor-pointer px-3 sm:px-4 md:px-5 xl:px-6">
+                        <div class="flex items-center gap-2 md:gap-2.5">
+                            <img src="assets/images/ellipse-2.svg" alt="ellipse-2" class="img-fluid block w-4 md:w-5.5 h-4 md:h-5.5">
+                             <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Bought 0.0028 ETH of DDB</span>
+                            <img src="assets/images/ellipse-3.svg" alt="ellipse-3" class="img-fluid block w-4 md:w-5.5 h-4 md:h-5.5">
+                        </div>
+                    </div>
+                    <span class="marquee__separator"></span>
+                    <div class="marquee-item cursor-pointer px-3 sm:px-4 md:px-5 xl:px-6">
+                        <div class="flex items-center gap-2 md:gap-2.5">
+                            <img src="assets/images/ellipse-4.svg" alt="ellipse-4" class="img-fluid block w-4 md:w-5.5 h-4 md:h-5.5">
+                             <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Sold 0.0028 ETH of DDB</span>
+                            <img src="assets/images/ellipse-5.svg" alt="ellipse-5" class="img-fluid block w-4 md:w-5.5 h-4 md:h-5.5">
+                        </div>
+                    </div>
+                    <span class="marquee__separator"></span>
+                    <div class="marquee-item cursor-pointer px-3 sm:px-4 md:px-5 xl:px-6">
+                        <div class="flex items-center gap-2 md:gap-2.5">
+                            <img src="assets/images/ellipse-6.svg" alt="ellipse-6" class="img-fluid block w-4 md:w-5.5 h-4 md:h-5.5">
+                             <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Created 0.0028 ETH of DDB</span>
+                            <img src="assets/images/ellipse-7.svg" alt="ellipse-7" class="img-fluid block w-4 md:w-5.5 h-4 md:h-5.5">
+                        </div>
+                    </div>
+                    <span class="marquee__separator"></span>
+                    <div class="marquee-item cursor-pointer px-3 sm:px-4 md:px-5 xl:px-6">
+                        <div class="flex items-center gap-2 md:gap-2.5">
+                            <img src="assets/images/ellipse-8.svg" alt="ellipse-8" class="img-fluid block w-4 md:w-5.5 h-4 md:h-5.5">
+                             <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Created 0.0028 ETH of DDB</span>
+                            <img src="assets/images/ellipse-7.svg" alt="ellipse-7" class="img-fluid block w-4 md:w-5.5 h-4 md:h-5.5">
+                        </div>
+                    </div>
+                    <span class="marquee__separator"></span>
+
+                    <div class="marquee-item cursor-pointer px-3 sm:px-4 md:px-5 xl:px-6">
+                        <div class="flex items-center gap-2 md:gap-2.5">
+                            <img src="assets/images/ellipse-2.svg" alt="ellipse-2" class="img-fluid block w-4 md:w-5.5 h-4 md:h-5.5">
+                             <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Bought 0.0028 ETH of DDB</span>
+                            <img src="assets/images/ellipse-3.svg" alt="ellipse-3" class="img-fluid block w-4 md:w-5.5 h-4 md:h-5.5">
+                        </div>
+                    </div>
+                    <span class="marquee__separator"></span>
+                    <div class="marquee-item cursor-pointer px-3 sm:px-4 md:px-5 xl:px-6">
+                        <div class="flex items-center gap-2 md:gap-2.5">
+                            <img src="assets/images/ellipse-4.svg" alt="ellipse-4" class="img-fluid block w-4 md:w-5.5 h-4 md:h-5.5">
+                             <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Sold 0.0028 ETH of DDB</span>
+                            <img src="assets/images/ellipse-5.svg" alt="ellipse-5" class="img-fluid block w-4 md:w-5.5 h-4 md:h-5.5">
+                        </div>
+                    </div>
+                    <span class="marquee__separator"></span>
+                    <div class="marquee-item cursor-pointer px-3 sm:px-4 md:px-5 xl:px-6">
+                        <div class="flex items-center gap-2 md:gap-2.5">
+                            <img src="assets/images/ellipse-6.svg" alt="ellipse-6" class="img-fluid block w-4 md:w-5.5 h-4 md:h-5.5">
+                             <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Created 0.0028 ETH of DDB</span>
+                            <img src="assets/images/ellipse-7.svg" alt="ellipse-7" class="img-fluid block w-4 md:w-5.5 h-4 md:h-5.5">
+                        </div>
+                    </div>
+                    <span class="marquee__separator"></span>
+                    <div class="marquee-item cursor-pointer px-3 sm:px-4 md:px-5 xl:px-6">
+                        <div class="flex items-center gap-2 md:gap-2.5">
+                            <img src="assets/images/ellipse-8.svg" alt="ellipse-8" class="img-fluid block w-4 md:w-5.5 h-4 md:h-5.5">
+                             <span class="font-medium text-xs sm:text-sm md:text-base xl:text-lg md:leading-normal xl:leading-6 text-white whitespace-nowrap">Created 0.0028 ETH of DDB</span>
+                            <img src="assets/images/ellipse-7.svg" alt="ellipse-7" class="img-fluid block w-4 md:w-5.5 h-4 md:h-5.5">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+              <div class="social-share flex gap-2 sm:gap-4">
+                <a href="https://t.me/+tdk1G16Fs8RhZGJl" target="_blank" class="transition-all duration-500 ease-in-out">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 49" fill="none" class="w-6 sm:w-8 md:w-10 lg:w-11 xl:w-50 h-6 sm:h-8 md:h-10 lg:h-11 xl:h-50">
+                        <path d="M0.5 24.5C0.5 11.2452 11.2452 0.5 24.5 0.5H25.5C38.7548 0.5 49.5 11.2452 49.5 24.5C49.5 37.7548 38.7548 48.5 25.5 48.5H24.5C11.2452 48.5 0.5 37.7548 0.5 24.5Z" fill="#4E1FA3" fill-opacity="0.5"/>
+                        <path d="M0.5 24.5C0.5 11.2452 11.2452 0.5 24.5 0.5H25.5C38.7548 0.5 49.5 11.2452 49.5 24.5C49.5 37.7548 38.7548 48.5 25.5 48.5H24.5C11.2452 48.5 0.5 37.7548 0.5 24.5Z" stroke="#4E1FA3"/>
+                        <path d="M20.4174 27.6813L20.0204 33.2653C20.5884 33.2653 20.8344 33.0213 21.1294 32.7283L23.7925 30.1833L29.3106 34.2243C30.3226 34.7883 31.0357 34.4913 31.3087 33.2933L34.9308 16.3214L34.9318 16.3204C35.2528 14.8244 34.3907 14.2394 33.4047 14.6064L12.1142 22.7574C10.6612 23.3214 10.6832 24.1314 11.8672 24.4984L17.3103 26.1913L29.9536 18.2804C30.5486 17.8864 31.0897 18.1044 30.6446 18.4984L20.4174 27.6813Z" fill="white"/>
+                      </svg>
+                </a>
+                <button href="https://x.com/bxfinance" target="_blank" class="transition-all duration-500 ease-in-out">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 49" fill="none" class="w-6 sm:w-8 md:w-10 lg:w-11 xl:w-50 h-6 sm:h-8 md:h-10 lg:h-11 xl:h-50">
+                        <path d="M0.5 24.5C0.5 11.2452 11.2452 0.5 24.5 0.5H25.5C38.7548 0.5 49.5 11.2452 49.5 24.5C49.5 37.7548 38.7548 48.5 25.5 48.5H24.5C11.2452 48.5 0.5 37.7548 0.5 24.5Z" fill="#4E1FA3" fill-opacity="0.5"/>
+                        <path d="M0.5 24.5C0.5 11.2452 11.2452 0.5 24.5 0.5H25.5C38.7548 0.5 49.5 11.2452 49.5 24.5C49.5 37.7548 38.7548 48.5 25.5 48.5H24.5C11.2452 48.5 0.5 37.7548 0.5 24.5Z" stroke="#4E1FA3"/>
+                        <path d="M26.6881 22.7389L35.2504 13H33.2214L25.7868 21.4562L19.8488 13H13L21.9794 25.7872L13 36H15.0291L22.8802 27.07L29.1512 36H36L26.6881 22.7389ZM23.909 25.8999L22.9992 24.6266L15.7602 14.4946H18.8768L24.7187 22.6714L25.6285 23.9448L33.2224 34.5733H30.1058L23.909 25.8999Z" fill="white"/>
+                      </svg>
+                </button>
+              </div>
+        </div>
+    </div> -->

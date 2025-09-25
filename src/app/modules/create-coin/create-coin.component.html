@@ -1,0 +1,356 @@
+<section class="pt-7 md:pt-9 lg:pt-11 xl:pt-12.2 pb-10 sm:pb-12 lg:pb-16 xl:pb-20 h-screen164 relative">
+  <div class="container relative z-40">
+      <a class="flex gap-2 sm:gap-3 mb-5 text-gray-8 items-center group cursor-pointer" (click)="goBack()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none" class="text-gray-9 group-hover:text-blue1">
+            <path d="M20 2C10.0589 2 2 10.0589 2 20C2 29.9411 10.0589 38 20 38C29.9411 38 38 29.9411 38 20C38 10.0589 29.9411 2 20 2Z" fill="currentColor"/>
+            <path d="M12.8041 19.8037C12.4693 20.1384 12.4693 20.6811 12.8041 21.0159L18.2589 26.4707C18.5936 26.8054 19.1363 26.8054 19.4711 26.4707C19.8058 26.136 19.8058 25.5933 19.4711 25.2585L14.6223 20.4098L19.4711 15.5611C19.8058 15.2263 19.8058 14.6836 19.4711 14.3489C19.1363 14.0141 18.5936 14.0141 18.2589 14.3489L12.8041 19.8037ZM29.4102 19.5526L13.4102 19.5526V21.2669L29.4102 21.2669V19.5526Z" fill="white"/>
+            </svg>
+        <span class="text-gray-8 text-base md:text-lg lg:text-xl leading-10 tracking-tighter group-hover:text-white">Back</span>
+      </a>
+      <p class="text-gray-3 text-sm md:text-base pb-10">Launch your own meme coin in just a few clicks with our easy-to-use platform. No coding skills needed—simply design, create, and share your coin with the world. Start building your community today</p>
+
+      <div class="bg-black p-6 md:p-8 lg:p-10 rounded-[20px]">
+        <form [formGroup]="coinForm" (ngSubmit)="uploadFile($event)">
+          <div class="grid grid-cols-12 gap-[0px]">
+            <div class="col-span-12 sm:col-span-3 lg:col-span-2 mb-5 sm:mb-0">
+              <label for="username" class="block text-gray-3 text-sm md:text-base pb-2.5 leading-6">Upload Image<span class="error text-red-1">*</span></label>
+                              <div *ngIf="!croppedImage"  
+                                class="center flex flex-col items-center justify-center w-full border border-main rounded-xl bg-black-2 text-gray-7 text-sm md:text-base">
+  
+                                <div
+                                  class="flex flex-col items-center gap-4 justify-center p-4 md:p-6"
+                                  (dragover)="onDragOver($event)"
+                                  (dragleave)="onDragLeave($event)"
+                                  (drop)="onDrop($event)"
+                                  [ngClass]="{ 'border-dashed border-2 border-orange': isDragging }">
+                                  <!-- <img src="assets/images/upload.svg" (click)="openFileSelector()" class="cursor-pointer" alt="Upload" width="50" height="50"> -->
+                                    <svg (click)="openFileSelector()" class="cursor-pointer" xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
+                                    <g id="Frame 1707478209">
+                                    <g id="Group 1707480137">
+                                    <g id="Vector">
+                                    <path d="M39.2499 14.8977C37.5116 6.4503 29.2543 1.01147 20.8068 2.74972C13.5733 4.23821 8.3716 10.5903 8.33842 17.9751C8.33842 18.3269 8.35296 18.6871 8.38419 19.0682C3.23821 19.6129 -0.491888 24.226 0.0528203 29.372C0.557708 34.1416 4.58304 37.76 9.37942 37.7553H10.4725C10.4476 37.4097 10.4205 37.0661 10.4205 36.7142C10.4205 29.2397 16.4799 23.1803 23.9545 23.1803C31.4291 23.1803 37.4884 29.2397 37.4884 36.7142C37.4884 37.066 37.4613 37.4096 37.4363 37.7553H38.5295C44.8471 37.7725 49.9827 32.6651 50 26.3473C50.0166 20.2853 45.3011 15.263 39.2499 14.8977Z" fill="white" fill-opacity="0.1"/>
+                                    <path d="M39.0036 14.9484L39.0425 15.137L39.2347 15.1487C45.153 15.5058 49.7648 20.4179 49.7486 26.3467C49.7317 32.5255 44.709 37.5208 38.5302 37.5039H38.5295H37.7065C37.7244 37.2462 37.7397 36.9827 37.7397 36.7142C37.7397 29.1009 31.568 22.929 23.9545 22.929C16.341 22.929 10.1692 29.1009 10.1692 36.7142C10.1692 36.9828 10.1844 37.2462 10.2024 37.5039H9.37942H9.37918C4.71148 37.5085 0.794135 33.9872 0.302792 29.3455C-0.227302 24.3376 3.40272 19.8482 8.41065 19.3181L8.65478 19.2923L8.63472 19.0476C8.60405 18.6734 8.5898 18.3202 8.58979 17.9755C8.62273 10.7099 13.7406 4.46041 20.8574 2.99593C29.169 1.28566 37.2934 6.63695 39.0036 14.9484Z" stroke="#F9D63B" stroke-opacity="0.3" stroke-width="0.502737"/>
+                                    </g>
+                                    <path id="Vector_2" d="M23.9557 48.1644C30.2803 48.1644 35.4074 43.0373 35.4074 36.7128C35.4074 30.3882 30.2803 25.2611 23.9557 25.2611C17.631 25.2611 12.5039 30.3882 12.5039 36.7128C12.5039 43.0373 17.631 48.1644 23.9557 48.1644Z" fill="#F9D63B"/>
+                                    <g id="Group">
+                                    <path id="Vector_3" d="M23.9552 43.9996C23.3802 43.9996 22.9141 43.5335 22.9141 42.9585V30.4658C22.9141 29.8908 23.3802 29.4247 23.9552 29.4247C24.5301 29.4247 24.9963 29.8908 24.9963 30.4658V42.9585C24.9962 43.5335 24.5301 43.9996 23.9552 43.9996Z" fill="white"/>
+                                    <path id="Vector_4" d="M28.1216 35.6699C27.8453 35.6704 27.5801 35.5611 27.3845 35.3659L23.9573 31.9366L20.53 35.3659C20.1165 35.7653 19.4574 35.7538 19.0579 35.3403C18.6682 34.9368 18.6682 34.2972 19.0579 33.8938L23.2222 29.7295C23.6287 29.3231 24.2877 29.3231 24.6943 29.7295L28.8587 33.8938C29.2646 34.301 29.2636 34.9601 28.8563 35.3661C28.6613 35.5606 28.3971 35.6698 28.1216 35.6699Z" fill="white"/>
+                                    </g>
+                                    </g>
+                                    </g>
+                                    </svg>
+                                  <p class="text-center text-xs font-light text-black-6 leading-6">
+                                    <button type="button" (click)="openFileSelector()" class="pl-1 underline text-orange underline">
+                                      Click to Upload
+                                    </button>
+                                    (or) Drag and Drop
+                                  </p>
+  
+                                  <!-- Hidden file input -->
+                                  <input type="file" #fileInput (change)="fileChangeEvent($event)" style="display: none"/>
+                                </div>
+                              </div>
+                               <!-- Error Message -->
+                               <ng-container >
+                                @if(coinForm.get('profileFile')?.invalid && coinForm.get('profileFile')?.dirty){
+                                <div class="text-red-1 text-sm mt-2">{{errorMessage||'Coin image is required.'}}</div>
+                                }
+                              </ng-container>
+                                <div *ngIf="croppedImage" class="flex flex-col items-center group gap-4 justify-center hover:before:border hover:before:border-blue-1 rounded-xl hover:before:rounded-xl relative hover:before:absolute hover:before:top-0 hover:before:left-0 hover:before:bg-black hover:before:opacity-80 hover:before:w-full hover:before:h-full">
+                                  <img *ngIf="croppedImage" [src]="croppedImage" alt="" width="155" height="168" class="w-full h-[168px] object-cover rounded-xl">
+                                  <div class="flex gap-4 absolute hidden group-hover:flex transition-opacity duration-300 ease-in-out opacity-0 group-hover:opacity-100">
+                                    <button class="rounded-lg bg-blue-1 w-8 h-8 flex justify-center items-center transition-transform duration-300 ease-in-out transform group-hover:scale-110"  (click)="openEditImageModal()">
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
+                                      <g clip-path="url(#clip0_508_6523)">
+                                        <path d="M15.0425 7.472C15.2574 7.77325 15.3648 7.92391 15.3648 8.14686C15.3648 8.36982 15.2574 8.52048 15.0425 8.82173C14.0772 10.1754 11.6118 13.0935 8.29811 13.0935C4.9844 13.0935 2.51906 10.1754 1.55371 8.82173C1.33887 8.52048 1.23145 8.36982 1.23145 8.14686C1.23145 7.92391 1.33887 7.77325 1.55371 7.472C2.51906 6.11833 4.9844 3.2002 8.29811 3.2002C11.6118 3.2002 14.0772 6.11833 15.0425 7.472Z" stroke="white" stroke-width="1.032"/>
+                                        <path d="M10.4187 8.14832C10.4187 6.97744 9.46959 6.02832 8.29871 6.02832C7.12783 6.02832 6.17871 6.97744 6.17871 8.14832C6.17871 9.3192 7.12783 10.2683 8.29871 10.2683C9.46959 10.2683 10.4187 9.3192 10.4187 8.14832Z" stroke="white" stroke-width="1.032"/>
+                                      </g>
+                                      <defs>
+                                        <clipPath id="clip0_508_6523">
+                                          <rect width="16" height="16" fill="white" transform="translate(0.428711)"/>
+                                        </clipPath>
+                                      </defs>
+                                    </svg></button>
+                                    <button  (click)="deleteImage()" class="rounded-lg bg-white w-8 h-8 flex justify-center items-center transition-transform duration-300 ease-in-out transform group-hover:scale-110">
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
+                                        <path d="M2.02637 4H14.3689" stroke="#DA1E28" stroke-width="1.02854" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M6.65527 7.19971V11.9996" stroke="#DA1E28" stroke-width="1.02854" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M9.7373 7.19971V11.9996" stroke="#DA1E28" stroke-width="1.02854" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M2.79785 4L3.56926 13.5997C3.56926 14.024 3.7318 14.431 4.02114 14.731C4.31047 15.0311 4.70289 15.1997 5.11207 15.1997H11.2833C11.6925 15.1997 12.0849 15.0311 12.3743 14.731C12.6636 14.431 12.8261 14.024 12.8261 13.5997L13.5975 4" stroke="#DA1E28" stroke-width="1.02854" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M6.02246 3.99971V1.59978C6.02246 1.38761 6.10373 1.18414 6.2484 1.03411C6.39307 0.884088 6.58928 0.799805 6.79387 0.799805H9.8795C10.0841 0.799805 10.2803 0.884088 10.425 1.03411C10.5696 1.18414 10.6509 1.38761 10.6509 1.59978V3.99971" stroke="#DA1E28" stroke-width="1.02854" stroke-linecap="round" stroke-linejoin="round"/>
+                                      </svg>
+                                    </button>
+                                  </div>
+                                </div>
+  
+            </div>
+                  <div class="col-span-12 sm:col-span-9 lg:col-span-10 pl-0 sm:pl-[20px] md:pl-[30px] xl:pl-[50px]">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-0 sm:gap-[20px] md:gap-[30px] xl:gap-[50px]">
+                <div>
+                  <div class="mb-[22px]">
+                    <label for="coin_name" class="block text-gray-3 text-sm md:text-base pb-2.5 leading-6">Name<span class="error text-red-1">*</span></label>
+                        <input type="text" formControlName="coin_name" id="coin_name" name="coin_name" autocomplete="off" class="border-main rounded-xl bg-black-2 placeholder:text-gray-7 text-white text-sm md:text-base px-5 py-4 w-full focus:outline-0 leading-5" placeholder="Enter Name">
+                        <!-- Error Message -->
+                        <ng-container >
+                          <div class="text-red-1 text-sm mt-2">
+                            @if (coinForm.get('coin_name')?.errors?.['required'] && coinForm.get('coin_name')?.touched) {
+                              Coin name is required.
+                            } @else if (coinForm.get('coin_name')?.errors?.['maxlength']) {
+                              Maximum length is 20 characters.
+                            }
+                          </div>
+                        </ng-container>
+                  </div>
+                  <div class="mb-[22px]">
+                    <label for="telegram" class="block text-gray-3 text-sm md:text-base pb-2.5 leading-6">Telegram link</label>
+                        <input type="text" formControlName="telegram"  name="telegram" id="telegram" autocomplete="off" class="border-main rounded-xl bg-black-2 placeholder:text-gray-7 text-white text-sm md:text-base px-5 py-4 w-full focus:outline-0 leading-5" placeholder="Enter Telegram link (optional)">
+                          <!-- Error Message -->
+                          <ng-container>
+                            @if (coinForm.get('telegram')?.errors?.['pattern']) {
+                              <div class="text-red-1 text-sm mt-2">
+                                 Please enter a valid Telegram link (e.g. https://t.me/username)
+                              </div>
+                            }
+                          </ng-container>
+                  </div>
+                </div>
+                <div>
+                  <div class="mb-[22px]">
+                    <label for="ticker" class="block text-gray-3 text-sm md:text-base pb-2.5 leading-6">Ticker<span class="error text-red-1">*</span></label>
+                        <input type="text" formControlName="ticker"  name="ticker" id="ticker" autocomplete="off" class="border-main rounded-xl bg-black-2 placeholder:text-gray-7 text-white text-sm md:text-base px-5 py-4 w-full focus:outline-0 leading-5" placeholder="Enter Ticker">
+                         <!-- Error Message -->
+                        <ng-container>
+                          @if (coinForm.get('ticker')?.invalid && (coinForm.get('ticker')?.dirty || coinForm.get('ticker')?.touched)) {
+                            <div class="text-red-1 text-sm mt-2">
+                              @if (coinForm.get('ticker')?.errors?.['required']) {
+                                Ticker is required.
+                              } @else if (coinForm.get('ticker')?.errors?.['maxlength']) {
+                                Maximum length is 10 characters.
+                              }
+                            </div>
+                          }
+                        </ng-container>
+                  </div>
+                  <div class="mb-[22px]">
+                    <label for="twitter" class="block text-gray-3 text-sm md:text-base pb-2.5 leading-6">Twitter link</label>
+                        <input type="text" formControlName="twitter"  name="twitter" id="twitter" autocomplete="off" class="border-main rounded-xl bg-black-2 placeholder:text-gray-7 text-white text-sm md:text-base px-5 py-4 w-full focus:outline-0 leading-5" placeholder="Enter Twitter link (optional)">
+                        <!-- Error Message -->
+                        <ng-container>
+                          @if (coinForm.get('twitter')?.errors?.['pattern']) {
+                            <div class="text-red-1 text-sm mt-2">
+                               Please enter a valid Twitter or X link (e.g. https://twitter.com/username)
+                            </div>
+                          }
+                        </ng-container>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-12">
+            <div class="col-span-12">
+              <label for="description" class="block text-gray-3 text-sm md:text-base pb-2.5 leading-6">Description <span class="error text-red-1">*</span></label>
+              <textarea name="description" formControlName="description" id="description" autocomplete="off"
+                class="border-main rounded-xl bg-black-2 placeholder:text-gray-7 text-white text-sm md:text-base px-5 py-4 w-full focus:outline-0 leading-5 h-[122px] mb-5 md:mb-2"
+                placeholder="Enter Description"
+                onfocus="this.placeholder = ''"
+                onblur="this.placeholder = 'Enter Description'"></textarea>
+                <!-- Error Message -->
+                <ng-container>
+                  @if (coinForm.get('description')?.invalid && (coinForm.get('description')?.dirty || coinForm.get('description')?.touched)) {
+                    <div class="text-red-1 text-sm mt-1">
+                      @if (coinForm.get('description')?.errors?.['required']) {
+                        Description is required.
+                      }
+                    </div>
+                  }
+                </ng-container>
+            </div>
+          </div>
+          <div class="grid grid-cols-12">
+            <div class="col-span-12 flex justify-end items-end">
+              <button 
+              [disabled]="coinForm.invalid"
+              [ngClass]="{'opacity-50': coinForm.invalid, 'opacity-100': !coinForm.invalid, 'cursor-not-allowed': coinForm.invalid}"
+              class="rounded-lg bg-blue-1 text-gray-3 text-base md:text-lg px-7 py-3 w-[160px] md:w-[200px] focus:outline-0 leading-6 text-center"
+              (click)="coinForm.valid ? openModal() : null">
+              Create coin
+            </button>
+          </div>
+          </div>
+      </form>
+      </div>
+    </div>
+
+    <div class="box-shadow absolute"></div>
+
+    <div class="circle-1"></div>
+    <div class="circle-1 circle-2"></div>
+</section>
+
+
+<!-- Modal and Overlay -->
+<div *ngIf="isModalOpen" class="fixed inset-0 z-50 flex items-center justify-center">
+  <!-- Overlay -->
+  <div class="fixed inset-0 bg-black bg-opacity-50"></div>
+
+  <!-- Modal Box -->
+  <div class="bg-black p-5 sm:p-6 md:p-8 rounded-[20px] z-10 shadow-lg w-[300px] sm:w-[350px] md:w-[410px] lg:w-[478px] border border-gray-1">
+    <h2 class="text-base sm:text-lg md:text-xl lg:text-[22px] font-semibold mb-5 sm:mb-6 text-white leading-5 sm:leading-6 md:leading-7">As creator you can keep some of the supply (Max.25%) (optional)</h2>
+
+    <!-- Form inside the modal -->
+    <div>
+      <div class="mb-2.5 relative">
+        <input
+          type="text"
+          [disabled]="loading()"
+          appDecimalOnly
+          [(ngModel)]="purchasedAmountInMatic"  (ngModelChange)="onModelChange($event)"
+          placeholder="0.0 (optional)"
+          class="border-main rounded-xl disabled:cursor-not-allowed bg-black-2 placeholder:text-gray-7 text-white text-sm md:text-base px-5 py-4 w-full focus:outline-0 leading-5  hide-arrows"
+        />
+        <div class="absolute right-5 top-[16px] text-sm md:text-base text-white font-normal flex gap-1.5 items-center leading-5">
+          <div *ngIf="!isChangeTicker; else tickerImage" class="flex item-center gap-1">
+            <span class="relative top-[2px] leading-4">{{symbol}}</span>
+            <img src="assets/images/bnb-logo.png" alt="Matic Image" class="w-6 sm:w-6 h-6 sm:h-6 rounded-full">
+            <!-- <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+              <rect x="0.571289" width="20" height="20" rx="10" fill="#8247E5"/>
+              <mask id="mask0_508_7931" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="13" height="12">
+                <path d="M16.5869 4.79248H4.58691V15.3082H16.5869V4.79248Z" fill="white"/>
+              </mask>
+              <g mask="url(#mask0_508_7931)">
+                <path d="M13.6473 7.99427C13.4275 7.86818 13.1465 7.86818 12.8979 7.99427L11.1471 9.03179L9.95827 9.69105L8.23987 10.725C8.02012 10.8511 7.73912 10.8511 7.49055 10.725L6.14681 9.90721C5.92705 9.78112 5.77214 9.52894 5.77214 9.24794V7.67724C5.77214 7.42507 5.89823 7.17649 6.14681 7.01798L7.49055 6.23263C7.7103 6.10654 7.9913 6.10654 8.23987 6.23263L9.58361 7.05041C9.80337 7.17649 9.95827 7.42867 9.95827 7.70967V8.74719L11.1471 8.05551V6.98916C11.1471 6.73699 11.021 6.48841 10.7724 6.3299L8.27229 4.85287C8.05254 4.72678 7.77154 4.72678 7.52297 4.85287L4.96158 6.36232C4.713 6.48841 4.58691 6.74059 4.58691 6.98916V9.93963C4.58691 10.1918 4.713 10.4404 4.96158 10.5989L7.49415 12.0759C7.7139 12.202 7.9949 12.202 8.24347 12.0759L9.96188 11.0708L11.1507 10.3791L12.8691 9.37403C13.0889 9.24794 13.3699 9.24794 13.6184 9.37403L14.9622 10.1594C15.1819 10.2855 15.3368 10.5376 15.3368 10.8186V12.3893C15.3368 12.6415 15.2107 12.8901 14.9622 13.0486L13.6509 13.834C13.4311 13.96 13.1501 13.96 12.9015 13.834L11.5542 13.0486C11.3344 12.9225 11.1795 12.6703 11.1795 12.3893V11.3842L9.9907 12.0759V13.1135C9.9907 13.3656 10.1168 13.6142 10.3654 13.7727L12.8979 15.2497C13.1177 15.3758 13.3987 15.3758 13.6473 15.2497L16.1798 13.7727C16.3996 13.6466 16.5545 13.3944 16.5545 13.1135V10.1306C16.5545 9.87839 16.4284 9.62981 16.1798 9.4713L13.6473 7.99427Z" fill="white"/>
+              </g>
+            </svg> -->
+          </div>
+          <ng-template #tickerImage>
+            <div class=" flex item-center gap-1  rounded-full">
+              <span class="relative top-[2px] leading-4">
+                {{ coinForm.get('ticker')?.value }}
+              </span>
+              <img *ngIf="imageUrl" [src]="imageUrl" alt="Token Image" class="w-6 sm:w-6 h-6 sm:h-6 rounded-full"/>
+            </div>
+          </ng-template>
+      </div>
+      <br><br>
+      <div *ngIf="isChangeTicker;else defaultToken" class="text-white text-xxs-15 font-medium leading-none">
+        @if(tokenBuyPolAmount){
+          {{tokenBuyPolAmount | numberCommaSeparator }} {{symbol}}
+        }
+      </div>
+    <div>
+        <ng-template #defaultToken>
+            @if(tokenBuyAmount){
+            <div class="text-white text-xxs-15 font-medium leading-none">
+                {{tokenBuyAmount | numberCommaSeparator}} 
+                {{this.coinForm.get('ticker')?.value}}
+            </div>
+         }
+        </ng-template>
+      <a class="text-gray-3 mb-6 text-right underline text-[10px] font-normal block cursor-pointer" (click)="switchToken()">Switch to {{ isChangeTicker ? symbol :this.coinForm.get('ticker')?.value}}</a>
+      <div class="flex gap-5">
+        <button
+          type="button"
+          class="rounded-lg bg-blue-2 border border-blue-1 hover:bg-blue-1 text-white text-sm sm:text-base md:text-lg p-2 md:p-3 focus:outline-0 leading-6 text-center w-[160px] md:w-[200px]"
+          (click)="handleCancel()"
+          [ngClass]="{ 'opacity-50 cursor-not-allowed': loading() }"
+          [disabled]="loading()">
+          Cancel
+        </button>
+        <button
+              class="rounded-lg bg-blue-1 hover:bg-white text-white hover:text-black-3 text-sm sm:text-base md:text-lg p-2 md:p-3 focus:outline-0 leading-6 text-center w-[160px] md:w-[200px]"
+              [ngClass]="{ 'opacity-50 cursor-not-allowed': loading() }"
+              [disabled]="loading()"
+              (click)="onCreateCoinClick()">
+              {{ loading() ? 'Creating...' : 'Create Coin' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<!-- Success Modal (Coin Created Successfully!) -->
+<div *ngIf="isSuccessModalOpen" class="fixed inset-0 z-50 flex items-center justify-center">
+  <!-- Overlay -->
+  <div class="fixed inset-0 bg-black bg-opacity-50"></div>
+
+  <!-- Modal Box -->
+  <div class="bg-black p-5 sm:p-7 md:p-9 lg:p-11 rounded-[20px] z-10 shadow-lg w-[300px] sm:w-[400px] lg:w-[478px] border border-gray-1 text-center flex flex-col items-center">
+    <svg  xmlns="http://www.w3.org/2000/svg" width="120" height="122" viewBox="0 0 120 122" fill="none" class="mb-4 sm:mb-6 md:mb-8 w-[50px] !h-[51px] sm:w-[70px] sm:!h-[71px] md:w-[90px] md:!h-[92px] lg:w-[120px] lg:h-[122px]">
+      <path d="M115.671 55.7884V60.9963C115.664 73.2036 111.772 85.0815 104.575 94.8587C97.3775 104.636 87.2609 111.788 75.7338 115.25C64.2067 118.711 51.8867 118.295 40.6112 114.065C29.3357 109.834 19.7088 102.015 13.1664 91.7748C6.62395 81.5341 3.51645 69.42 4.30735 57.2392C5.09825 45.0584 9.74517 33.4636 17.5551 24.1839C25.365 14.9043 35.9194 8.43711 47.6442 5.74684C59.3691 3.05657 71.6362 4.28737 82.616 9.2557" stroke="#1CB44E" stroke-width="7.90671" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M115.671 15.709L59.9288 72.3748L43.2061 55.3921" stroke="#1CB44E" stroke-width="7.90671" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <h2 class="text-base sm:text-lg md:text-xl lg:text-[22px] font-semibold mb-2 sm:mb-2.5 text-white leading-5 sm:leading-6 md:leading-7">Coin Created Successfully!</h2>
+    <p class="text-gray-3 text-xs sm:text-sm mb-3 sm:mb-6">Your coin is live! Start sharing and building your community today to drive its ultimate success.</p>
+
+    <div class="flex gap-3 sm:gap-5 justify-center">
+      <button
+        type="button"
+        class="rounded-lg bg-blue-2 border border-blue-1 hover:bg-blue-1 text-white text-xs sm:text-sm md:text-base lg:text-lg p-2 md:p-3 focus:outline-0 leading-6 text-center w-[120px] sm:w-[150px] md:w-[175px]"
+        (click)="closeSuccessModal()">
+        Return to page
+      </button>
+      <button
+            class="rounded-lg bg-blue-1 hover:bg-white text-white hover:text-black-3 text-xs sm:text-sm md:text-base lg:text-lg p-2 md:p-3 focus:outline-0 leading-6 text-center w-[120px] sm:w-[150px] md:w-[175px]" (click)="openView(token)">View
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+<!-- EditImage Modal -->
+<div *ngIf="isEditImageModalOpen" class="fixed inset-0 z-50 flex items-center justify-center">
+  <div class="fixed inset-0 bg-black bg-opacity-50"></div>
+
+  <div class="bg-black p-5 sm:p-6 md:p-8 rounded-[20px] z-10 shadow-lg w-[300px] sm:w-[350px] md:w-[410px] lg:w-[478px] border border-gray-1">
+    <div class="flex justify-between gap-2 mb-2">
+      <h2 class="text-base sm:text-lg md:text-xl lg:text-[22px] font-semibold mb-2 sm:mb-2.5 text-white leading-5 sm:leading-6 md:leading-7">Edit image</h2>
+      <div class="close cursor-pointer"  (click)="closeEditImageModal()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="17" viewBox="0 0 18 17" fill="none">
+          <path d="M16.2856 1L1.28564 16" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M1.28564 1L16.2856 16" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="center flex flex-col items-center justify-center w-full border border-main rounded-xl bg-black-2 text-gray-7 text-sm md:text-base pt-6 mb-7">
+      <!-- <img *ngIf="uploadedImage" [src]="uploadedImage" alt="Uploaded Image" width="150" height="150" class="object-cover"> -->
+      <div >
+        @if(isGifImage){
+        <!-- Show the GIF preview directly -->
+        <img [src]="croppedImage" alt="GIF Preview"  class="w-[180px] h-[180px]" />
+        }
+        @else{
+          <div class="w-[180px] h-[180px]">
+            <image-cropper
+              class="!p-0"
+              [imageChangedEvent]="imageChangedEvent"
+              [aspectRatio]="aspectRatio"
+              [maintainAspectRatio]="true"
+              (imageCropped)="!isGifImage ? imageCropped($event) : null"
+              (imageLoaded)="imageLoaded()"
+              (cropperReady)="cropperReady()"
+              (loadImageFailed)="loadImageFailed()"
+              >
+            </image-cropper>
+          </div>
+        }
+      </div>
+      <!-- ngx-image-cropper area -->
+    <!-- <img [src]="croppedImage" width="150" height="150" class="object-cover" /> -->
+    </div>
+
+    <div class="flex gap-3 sm:gap-5 justify-center">
+      <button
+        type="button"
+        class="rounded-lg bg-blue-2 border border-blue-1 hover:bg-blue-1 text-white text-sm sm:text-base md:text-lg p-2 md:p-3 focus:outline-0 leading-6 text-center w-[160px] md:w-[200px]"
+        (click)="changeImage()">
+        Change image
+      </button>
+      <!-- Hidden file input -->
+      <input type="file" #fileInput (change)="fileChangeEvent($event)" style="display: none" />
+      <button
+            class="rounded-lg bg-blue-1 hover:bg-white text-white hover:text-black-3 text-sm sm:text-base p-2 md:p-3 focus:outline-0 leading-6 text-center w-[160px] md:w-[200px]" (click)="uploadImage()">Upload
+      </button>
+    </div>
+  </div>
+</div>

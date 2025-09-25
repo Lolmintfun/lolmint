@@ -1,0 +1,31 @@
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1rem;
+  }
+  
+  .pagination {
+    display: flex;
+    list-style-type: none;
+    gap: 0.5rem;
+  }
+  
+  .pagination li {
+    /* cursor: pointer; */
+    /* padding: 0.5rem 1rem; */
+    /* color: #ffffff; */
+    background-color: rgba(232, 199, 0, 0.20);
+    /* border-radius: 4px; */
+  }
+  
+  .pagination li.active {
+    font-weight: bold;
+    background-color: #E8C700;
+  }
+  
+  .pagination li.disabled {
+    color: #b0b0b0;
+    cursor: not-allowed;
+  }
+  

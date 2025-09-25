@@ -1,0 +1,19 @@
+<div class="bg-gray-2 rounded-xl sm:rounded-2xl divide-y divide-black-5.1">
+    <div class="p-4 py-3 flex items-center justify-between gap-3 flex-wrap xl:flex-nowrap">
+        <h4 class="text-xxs-15 md:text-base xl:text-lg font-semibold text-white !leading-none">Holders Distribution</h4>
+        <!-- <button class="text-xs font-medium xl:!leading-none rounded-md text-white bg-blue2 hover:bg-blue1 border border-blue4 transition-all duration-500 ease-in-out pb-1.5 sm:pb-2 pt-2 sm:pt-2.5 xl:py-2.5 p-2">Generate Bubble Map</button> -->
+    </div>
+    <div *ngFor="let holder of holders, let i = index" class="px-4 py-4 sm:pt-18 sm:pb-17 flex items-center justify-between gap-3">
+        <p class="text-sm lg:text-base font-medium text-black-6 !leading-5 xl:!leading-none w-calc55 line-clamp-1">
+            {{i + 1}}. <span (click)="navigateToProfile(holder.userId.walletAddress)" class="text-yellow-1 hover:underline cursor-pointer">
+            {{holder.userId?.username}} <span class="text-black-6" *ngIf="holder.userId?.walletAddress === creatorWalletAddress">(Dev)</span></span>
+        </p>
+        <p class="text-sm lg:text-base font-medium text-white !leading-5 xl:!leading-none">
+            {{holder.holdingPercentage | decimalCut:2}}%
+        </p>
+    </div>
+
+    <!-- Add a debug statement to see if holders data exists -->
+    <p *ngIf="holders.length === 0" class="text-sm lg:text-base p-2 m-2 font-medium text-black-6 !leading-5">No holders available</p>
+
+</div>

@@ -1,0 +1,85 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+  .modal {
+    background-color: rgb(36, 34, 34);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    max-height: 90%;
+    overflow-y: auto;
+
+  }
+  
+  h2 {
+    margin-bottom: 15px;
+  }
+  
+  .form-group {
+    margin-bottom: 15px;
+  }
+  
+  label {
+    display: block;
+    margin-bottom: 5px;
+  }
+  
+  textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #868585;
+    background: #2a2a3b;
+    border-radius: 4px;
+    resize: vertical; /* Allow vertical resizing */
+    outline: none; /* Remove default outline */
+  }
+  
+  .error {
+    color: red;
+    font-size: 12px;
+  }
+  
+  .button-group {
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  button[type="submit"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.2;
+  }
+  
+  button[type="button"] {
+    background-color: #f44336;
+    color: white;
+  }
+
+  textarea::placeholder, input::placeholder {
+    color: rgb(182, 169, 169);
+  }
+  
+@media screen and (max-width: 480px) {
+  .modal {
+    width: 90%;
+  }
+}

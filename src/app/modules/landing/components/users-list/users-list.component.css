@@ -1,0 +1,31 @@
+/* Base shimmer style */
+.shimmer {
+    background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.1) 100%
+     );
+    background-size: 200% 100%;
+    animation: shimmer-animation 1.5s infinite;
+     }
+    /* Shimmer animation */
+    @keyframes shimmer-animation {
+     0% {
+    background-position: -200% 0;
+     }
+     100% {
+    background-position: 200% 0;
+     }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+  }
+  
+.shake {
+    animation: shake 0.5s ease-in-out;
+    background-color: rgb(78, 31, 163);
+}

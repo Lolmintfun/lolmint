@@ -1,0 +1,47 @@
+.not-found-wrapper {
+    position: fixed;
+    top: 10%;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:rgb(22 23 30 / var(--tw-bg-opacity));
+}
+
+.box-shadow {
+    position: absolute;
+    width: 292.914px;
+    height: 287.805px;
+    transform: rotate(177.742deg);
+    border-radius: 50%;
+    opacity: 0.5;
+    filter: blur(197px);
+    left: -56px;
+    bottom: -100px;
+    z-index: 0;
+}
+
+.not-found-container {
+    position: relative;
+    text-align: center;
+    z-index: 1;
+}
+
+.error-code {
+    font-size: 8rem;
+    font-weight: bold;
+}
+
+.error-message {
+    font-size: 2rem;
+    color: #ffffff;
+}
+
+.error-description {
+    margin: 1rem 0;
+    font-size: 1.2rem;
+    color: #ffffff;
+}
